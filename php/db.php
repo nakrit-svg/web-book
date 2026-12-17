@@ -1,3 +1,4 @@
+
 <?php
 $host = "localhost";
 $dbname = "bookroom";
@@ -6,7 +7,7 @@ $dbpass = ""; // ใส่รหัสผ่าน MySQL ของคุณ
 
 try {
     $conn = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        "mysql:host=$host;dbname=$dbname;charset=utf8",
         $dbuser,
         $dbpass
     );
