@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Bookroom</title>
+
+    <link rel="stylesheet" href="auth.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <!-- Left Branding Section -->
+    <section class="auth-brand">
+
+        <div class="brand-logo">
+            <div class="logo-icon">
+                <i data-lucide="book-open"></i>
+            </div>
+            <span>Bookroom</span>
+        </div>
+
+        <div class="brand-content">
+            <span class="brand-tag">YOUR DIGITAL LIBRARY</span>
+
+            <h1>
+                A little reading
+                <span>goes a long way.</span>
+            </h1>
+
+            <p>
+                จัดการหนังสือและการยืมคืนได้ง่ายขึ้น
+                พร้อมประสบการณ์การใช้งานห้องสมุด
+                ที่เป็นระเบียบและสะดวกสบาย
+            </p>
+
+            <div class="brand-decoration">
+                <div class="decoration-circle circle-one"></div>
+                <div class="decoration-circle circle-two"></div>
+
+                <div class="book-illustration">
+                    <i data-lucide="book-open"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="brand-footer">
+            © 2026 Bookroom Library Management System
+        </div>
+
+    </section>
+
+
+    <!-- Login Form Section -->
+    <main class="auth-form-section">
+
+        <div class="auth-form-wrapper">
+
+            <div class="mobile-brand">
+                <div class="logo-icon">
+                    <i data-lucide="book-open"></i>
+                </div>
+                <span>Bookroom</span>
+            </div>
+
+            <div class="form-heading">
+
+                <span class="form-eyebrow">WELCOME BACK</span>
+
+                <h2>ยินดีต้อนรับกลับมา</h2>
+
+                <p>กรุณาเข้าสู่ระบบเพื่อใช้งาน Bookroom</p>
+
+            </div>
+
+
+            <form action="login.php" method="POST">
+
+                <!-- Username -->
+                <div class="form-group">
+
+                    <label for="username">ชื่อผู้ใช้งาน หรือ อีเมล</label>
+
+                    <div class="input-wrapper">
+                        <i data-lucide="user"></i>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="กรอกชื่อผู้ใช้งานหรืออีเมล"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <div class="label-row">
+                        <label for="password">รหัสผ่าน</label>
+
+                        <a href="forgot-password.php" class="forgot-link">
+                            ลืมรหัสผ่าน?
+                        </a>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <i data-lucide="lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="กรอกรหัสผ่าน"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('password', this)"
+                            aria-label="แสดงรหัสผ่าน"
+                        >
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- Remember Me -->
+                <div class="remember-row">
+
+                    <label class="remember-label">
+                        <input type="checkbox" name="remember">
+                        <span>จดจำการเข้าสู่ระบบ</span>
+                    </label>
+
+                </div>
+
+
+                <!-- Submit -->
+                <button type="submit" class="submit-button">
+
+                    เข้าสู่ระบบ
+
+                    <i data-lucide="arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <div class="form-divider">
+                <span>หรือ</span>
+            </div>
+
+
+            <div class="switch-auth">
+                ยังไม่มีบัญชีใช่ไหม?
+                <a href="register.html">สมัครสมาชิก</a>
+            </div>
+
+
+            <a href="index.html" class="back-home">
+                <i data-lucide="arrow-left"></i>
+                กลับสู่หน้าหลัก
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+    lucide.createIcons();
+
+    function togglePassword(inputId, button) {
+
+        const input = document.getElementById(inputId);
+
+        if (input.type === "password") {
+            input.type = "text";
+            button.innerHTML = '<i data-lucide="eye-off"></i>';
+        } else {
+            input.type = "password";
+            button.innerHTML = '<i data-lucide="eye"></i>';
+        }
+
+        lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>

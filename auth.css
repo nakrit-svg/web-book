@@ -1,0 +1,611 @@
+
+/* =========================================
+   BOOKROOM AUTHENTICATION
+   Login & Register
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #F6A21A;
+    --primary-dark: #E8950C;
+    --primary-light: #FFF2DD;
+
+    --background: #F0F1F3;
+    --white: #FFFFFF;
+
+    --text: #202124;
+    --secondary: #85878D;
+    --border: #E9EAEC;
+
+    --black: #171717;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.auth-container {
+    min-height: 100vh;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 18px;
+}
+
+/* =========================================
+   BRANDING SECTION
+========================================= */
+
+.auth-brand {
+    background: var(--primary);
+    border-radius: 24px;
+    padding: 35px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    min-height: calc(100vh - 36px);
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-icon i {
+    width: 23px;
+}
+
+.brand-logo > span,
+.mobile-brand > span {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    margin-top: 40px;
+}
+
+.brand-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    opacity: 0.75;
+}
+
+.brand-content h1 {
+    font-size: clamp(30px, 4vw, 53px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -1.5px;
+    margin-top: 18px;
+    max-width: 500px;
+}
+
+.brand-content h1 span {
+    display: block;
+    color: rgba(255,255,255,0.75);
+}
+
+.brand-content p {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 2;
+    margin-top: 20px;
+    max-width: 380px;
+    color: rgba(255,255,255,0.85);
+}
+
+/* Brand Decoration */
+
+.brand-decoration {
+    position: relative;
+    height: 230px;
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.decoration-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.circle-one {
+    width: 220px;
+    height: 220px;
+}
+
+.circle-two {
+    width: 165px;
+    height: 165px;
+}
+
+.book-illustration {
+    width: 115px;
+    height: 135px;
+    background: white;
+    color: var(--primary);
+    border-radius: 12px 20px 20px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 12px 15px 35px rgba(0,0,0,0.12);
+    transform: rotate(-8deg);
+    position: relative;
+}
+
+.book-illustration::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: #F0D7AD;
+}
+
+.book-illustration i {
+    width: 45px;
+    height: 45px;
+    stroke-width: 1.4;
+}
+
+.brand-footer {
+    position: relative;
+    z-index: 2;
+    font-size: 10px;
+    color: rgba(255,255,255,0.7);
+}
+
+/* =========================================
+   FORM SECTION
+========================================= */
+
+.auth-form-section {
+    background: var(--white);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 35px;
+    min-width: 0;
+}
+
+.auth-form-wrapper {
+    width: 100%;
+    max-width: 420px;
+}
+
+.mobile-brand {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.mobile-brand .logo-icon {
+    background: var(--primary);
+    color: white;
+}
+
+/* =========================================
+   FORM HEADING
+========================================= */
+
+.form-heading {
+    margin-bottom: 32px;
+}
+
+.form-eyebrow {
+    font-size: 10px;
+    color: var(--primary-dark);
+    letter-spacing: 1.5px;
+    font-weight: 500;
+}
+
+.form-heading h2 {
+    font-size: 27px;
+    font-weight: 500;
+    letter-spacing: -0.7px;
+    margin-top: 8px;
+}
+
+.form-heading p {
+    font-size: 12px;
+    color: var(--secondary);
+    margin-top: 7px;
+}
+
+/* =========================================
+   FORM INPUTS
+========================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 9px;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #FAFAFA;
+    transition: 0.2s ease;
+    min-height: 49px;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(246,162,26,0.1);
+}
+
+.input-wrapper > i {
+    width: 18px;
+    height: 18px;
+    color: #A0A0A0;
+    margin-left: 14px;
+    flex-shrink: 0;
+}
+
+.input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    height: 47px;
+    padding: 0 13px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text);
+}
+
+.input-wrapper input::placeholder {
+    color: #B7B7B7;
+    font-size: 11px;
+}
+
+.toggle-password {
+    border: none;
+    background: transparent;
+    color: #999;
+    padding: 10px 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.toggle-password i {
+    width: 17px;
+    height: 17px;
+}
+
+/* =========================================
+   LABEL & REMEMBER
+========================================= */
+
+.label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+}
+
+.label-row label {
+    margin: 0;
+}
+
+.forgot-link {
+    font-size: 10px;
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.remember-row,
+.terms-row {
+    margin: 5px 0 22px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 11px;
+    color: #777;
+    cursor: pointer;
+    line-height: 1.8;
+}
+
+.remember-label input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.terms-link {
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.submit-button {
+    width: 100%;
+    height: 49px;
+    border: none;
+    border-radius: 12px;
+    background: var(--black);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: 0.25s ease;
+}
+
+.submit-button:hover {
+    background: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(246,162,26,0.2);
+}
+
+.submit-button i {
+    width: 17px;
+}
+
+/* =========================================
+   DIVIDER & SWITCH
+========================================= */
+
+.form-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 27px 0;
+    color: #AAA;
+    font-size: 10px;
+}
+
+.form-divider::before,
+.form-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+}
+
+.switch-auth {
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+}
+
+.switch-auth a {
+    color: var(--primary-dark);
+    font-weight: 500;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.switch-auth a:hover {
+    text-decoration: underline;
+}
+
+.back-home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-top: 32px;
+    color: #999;
+    text-decoration: none;
+    font-size: 11px;
+    transition: 0.2s;
+}
+
+.back-home:hover {
+    color: var(--text);
+}
+
+.back-home i {
+    width: 15px;
+}
+
+/* =========================================
+   REGISTER PAGE
+========================================= */
+
+.register-section {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.register-section .auth-form-wrapper {
+    max-width: 480px;
+}
+
+.register-section .form-heading {
+    margin-bottom: 23px;
+}
+
+.register-section .form-group {
+    margin-bottom: 15px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.register-section .form-heading h2 {
+    font-size: 25px;
+}
+
+.register-switch {
+    margin-top: 25px;
+}
+
+.register-section .back-home {
+    margin-top: 20px;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 950px) {
+
+    .auth-container {
+        grid-template-columns: 0.75fr 1.25fr;
+    }
+
+    .auth-brand {
+        padding: 25px;
+    }
+
+    .brand-content h1 {
+        font-size: 35px;
+    }
+
+    .brand-decoration {
+        height: 180px;
+    }
+
+    .circle-one {
+        width: 180px;
+        height: 180px;
+    }
+
+    .circle-two {
+        width: 135px;
+        height: 135px;
+    }
+
+    .book-illustration {
+        width: 95px;
+        height: 115px;
+    }
+
+    .auth-form-section {
+        padding: 35px 25px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .auth-container {
+        display: block;
+        padding: 0;
+        background: white;
+    }
+
+    .auth-brand {
+        display: none;
+    }
+
+    .auth-form-section {
+        min-height: 100vh;
+        border-radius: 0;
+        padding: 35px 22px;
+    }
+
+    .mobile-brand {
+        display: flex;
+    }
+
+    .form-heading h2 {
+        font-size: 24px;
+    }
+
+    .form-heading {
+        margin-bottom: 27px;
+    }
+
+    .register-section {
+        padding-top: 30px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .auth-form-section {
+        padding: 25px 17px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-heading h2 {
+        font-size: 22px;
+    }
+
+    .mobile-brand {
+        margin-bottom: 25px;
+    }
+}
