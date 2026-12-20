@@ -1011,3 +1011,216 @@ tbody tr:hover {
         font-size: 10px;
     }
 }
+
+
+/* =========================================
+   ADMIN TABS, FORMS & MOBILE NAV (ADDED)
+========================================= */
+
+.sidebar-menu button.menu-item {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.btn-link-reset {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn-block-reset {
+    width: 100%;
+    border: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.admin-tab-panel {
+    display: none;
+}
+
+.admin-tab-panel.active {
+    display: block;
+}
+
+.admin-toast {
+    padding: 13px 18px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    font-weight: 500;
+}
+
+.admin-toast.success {
+    background: #E8F7EF;
+    color: #217852;
+    border: 1px solid #BCE8D0;
+}
+
+.admin-toast.error {
+    background: #FDECEC;
+    color: #C73A32;
+    border: 1px solid #F6C5C3;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admin-field label {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #FAFAFB;
+    outline: none;
+}
+
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-field textarea:focus {
+    border-color: var(--primary);
+    background: var(--white);
+}
+
+.admin-submit-btn {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    border: none;
+    background: var(--primary);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.admin-submit-btn:hover {
+    background: var(--primary-dark);
+}
+
+.admin-filter-select {
+    font-family: inherit;
+    font-size: 12.5px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--white);
+}
+
+.table-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 24px !important;
+}
+
+.sub-text {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+}
+
+.text-muted-sm {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+}
+
+.btn-table-return,
+.btn-table-danger {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 9px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-table-return {
+    background: var(--green);
+    color: var(--white);
+}
+
+.btn-table-danger {
+    background: #FDECEC;
+    color: var(--red);
+}
+
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding-bottom: 72px;
+    }
+
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--white);
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+        z-index: 999;
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .mobile-nav-item {
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        color: var(--text-secondary);
+        font-size: 10.5px;
+        cursor: pointer;
+    }
+
+    .mobile-nav-item i {
+        width: 19px;
+        height: 19px;
+    }
+
+    .mobile-nav-item.active {
+        color: var(--primary-dark);
+        font-weight: 600;
+    }
+}

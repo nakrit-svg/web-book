@@ -1,509 +1,149 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bookroom | ระบบยืม-คืนหนังสือ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="#F6A21A">
+    <title>Bookroom | ระบบยืม-คืนหนังสือบนอุปกรณ์เคลื่อนที่</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home.css">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-
 <body>
 
-<div class="app-container">
-
-    <!-- Sidebar -->
-    <aside class="sidebar">
-
-        <div class="brand">
+<div class="home-shell">
+    <!-- Top Navbar -->
+    <header class="home-navbar">
+        <a href="index.html" class="brand-link">
             <div class="brand-icon">
                 <i data-lucide="book-open"></i>
             </div>
-            <div class="brand-name">
-                <h2>Bookroom</h2>
-                <span>LIBRARY MANAGEMENT</span>
+            <div class="brand-text">
+                <strong>Bookroom</strong>
+                <span>MOBILE LIBRARY</span>
             </div>
+        </a>
+
+        <div class="nav-actions" id="navActions">
+            <a href="login.html" class="btn-outline">เข้าสู่ระบบ</a>
+            <a href="register.html" class="btn-primary">สมัครสมาชิก</a>
         </div>
+    </header>
 
-        <div class="sidebar-label">MENU</div>
+    <!-- Hero Banner -->
+    <section class="hero-card">
+        <div class="hero-content">
+            <span class="hero-badge">MOBILE LIBRARY SYSTEM</span>
+            <h1>ระบบยืม-คืนหนังสือ<br><span>บนอุปกรณ์เคลื่อนที่</span></h1>
+            <p>ตรวจสอบรายการหนังสือและสถานะแบบเรียลไทม์ ยืม-คืนหนังสือได้ง่ายทุกที่ทุกเวลา พร้อมระบบจัดการสำหรับสมาชิกและผู้ดูแลระบบ</p>
 
-        <nav class="sidebar-menu">
-
-            <a href="index.html" class="menu-item active">
-                <i data-lucide="layout-dashboard"></i>
-                <span>Dashboard</span>
-            </a>
-
-            <a href="books/index.php" class="menu-item">
-                <i data-lucide="book"></i>
-                <span>จัดการหนังสือ</span>
-            </a>
-
-            <a href="members/index.php" class="menu-item">
-                <i data-lucide="users"></i>
-                <span>จัดการสมาชิก</span>
-            </a>
-
-            <div class="menu-divider"></div>
-
-            <div class="sidebar-label">TRANSACTIONS</div>
-
-            <a href="loans/borrow.php" class="menu-item">
-                <i data-lucide="book-plus"></i>
-                <span>ยืมหนังสือ</span>
-            </a>
-
-            <a href="loans/return.php" class="menu-item">
-                <i data-lucide="book-check"></i>
-                <span>คืนหนังสือ</span>
-            </a>
-
-            <a href="loans/history.php" class="menu-item">
-                <i data-lucide="history"></i>
-                <span>ประวัติการยืม-คืน</span>
-            </a>
-
-            <div class="menu-divider"></div>
-
-            <div class="sidebar-label">SYSTEM</div>
-
-            <a href="reports/index.php" class="menu-item">
-                <i data-lucide="chart-no-axes-column"></i>
-                <span>รายงาน</span>
-            </a>
-
-            <a href="settings.php" class="menu-item">
-                <i data-lucide="settings"></i>
-                <span>ตั้งค่า</span>
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-            <div class="admin-profile">
-                <div class="avatar">A</div>
-                <div class="admin-info">
-                    <strong>Administrator</strong>
+            <div class="hero-buttons">
+                <a href="login.html?role=member" class="btn-hero-white">
+                    <i data-lucide="user"></i>
+                    <span>เข้าสู่ระบบสมาชิก</span>
+                </a>
+                <a href="login.html?role=admin" class="btn-hero-dark">
+                    <i data-lucide="shield-check"></i>
                     <span>ผู้ดูแลระบบ</span>
-                </div>
-                <i data-lucide="chevron-down"></i>
+                </a>
+                <a href="register.html" class="btn-hero-ghost">
+                    <i data-lucide="user-plus"></i>
+                    <span>สมัครสมาชิก</span>
+                </a>
             </div>
-
-            <a href="logout.php" class="logout">
-                <i data-lucide="log-out"></i>
-                <span>ออกจากระบบ</span>
-            </a>
         </div>
 
-    </aside>
-
-
-    <!-- Main Content -->
-    <main class="main-content">
-
-        <!-- Header -->
-        <header class="top-header">
-
-            <div class="header-left">
-                <span class="eyebrow">LIBRARY MANAGEMENT SYSTEM</span>
-                <h1>สวัสดีตอนบ่าย, ผู้ดูแลระบบ</h1>
-                <p>ยินดีต้อนรับกลับมา นี่คือภาพรวมของห้องสมุดวันนี้</p>
+        <div class="hero-stats">
+            <div class="hero-stat-box">
+                <span class="stat-label">หนังสือทั้งหมด</span>
+                <strong id="homeTotalBooks">-</strong>
+                <small>เล่มในฐานข้อมูล</small>
             </div>
-
-            <div class="header-right">
-
-                <button class="icon-button" aria-label="การแจ้งเตือน">
-                    <i data-lucide="bell"></i>
-                    <span class="notification-dot"></span>
-                </button>
-
-                <div class="date-display">
-                    <i data-lucide="calendar-days"></i>
-                    <span id="current-date">วันนี้</span>
-                </div>
-
-                <button class="add-button" title="เพิ่มหนังสือ"
-                    onclick="location.href='books/add.php'">
-                    <i data-lucide="plus"></i>
-                </button>
-
+            <div class="hero-stat-box">
+                <span class="stat-label">พร้อมให้ยืม</span>
+                <strong id="homeAvailableBooks" class="text-green">-</strong>
+                <small>สามารถยืมได้ทันที</small>
             </div>
-
-        </header>
-
-
-        <!-- Overview -->
-        <section class="overview-section">
-
-            <div class="section-heading">
-                <div>
-                    <h2>ภาพรวมระบบ</h2>
-                    <p>สรุปข้อมูลการดำเนินงานของห้องสมุด</p>
-                </div>
-
-                <span class="update-label">
-                    <span class="status-dot"></span>
-                    ข้อมูลตัวอย่าง
-                </span>
+            <div class="hero-stat-box">
+                <span class="stat-label">ถูกยืมแล้ว</span>
+                <strong id="homeBorrowedBooks" class="text-red">-</strong>
+                <small>อยู่ระหว่างการยืม</small>
             </div>
+        </div>
+    </section>
 
-
-            <!-- Statistics -->
-            <div class="stats-grid">
-
-                <div class="stat-card orange-card">
-
-                    <div class="stat-top">
-                        <div class="stat-icon">
-                            <i data-lucide="book-open"></i>
-                        </div>
-                        <span class="stat-tag">BOOKS</span>
-                    </div>
-
-                    <div class="stat-number">1,250</div>
-                    <div class="stat-description">หนังสือทั้งหมด</div>
-
-                    <div class="stat-footer">
-                        <span>รายการหนังสือในระบบ</span>
-                        <i data-lucide="arrow-up-right"></i>
-                    </div>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-top">
-                        <div class="stat-icon light-orange">
-                            <i data-lucide="book-check"></i>
-                        </div>
-                        <span class="stat-tag">AVAILABLE</span>
-                    </div>
-
-                    <div class="stat-number">865</div>
-                    <div class="stat-description">หนังสือพร้อมให้ยืม</div>
-
-                    <div class="stat-footer">
-                        <span>หนังสือที่ยังมีในคลัง</span>
-                        <i data-lucide="arrow-up-right"></i>
-                    </div>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-top">
-                        <div class="stat-icon dark-icon">
-                            <i data-lucide="book-copy"></i>
-                        </div>
-                        <span class="stat-tag">BORROWED</span>
-                    </div>
-
-                    <div class="stat-number">385</div>
-                    <div class="stat-description">หนังสือที่ถูกยืม</div>
-
-                    <div class="stat-footer">
-                        <span>รายการที่ยังไม่คืน</span>
-                        <i data-lucide="arrow-up-right"></i>
-                    </div>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-top">
-                        <div class="stat-icon red-icon">
-                            <i data-lucide="alert-circle"></i>
-                        </div>
-                        <span class="stat-tag">OVERDUE</span>
-                    </div>
-
-                    <div class="stat-number">12</div>
-                    <div class="stat-description">เกินกำหนดคืน</div>
-
-                    <div class="stat-footer">
-                        <span>ต้องติดตามการคืน</span>
-                        <i data-lucide="arrow-up-right"></i>
-                    </div>
-
-                </div>
-
+    <!-- Book Catalog -->
+    <section class="catalog-section" id="catalog">
+        <div class="section-header">
+            <div>
+                <span class="eyebrow">BOOK CATALOG</span>
+                <h2>รายการหนังสือทั้งหมด</h2>
+                <p>ข้อมูลหนังสือและสถานะล่าสุดจากฐานข้อมูล</p>
             </div>
-
-        </section>
-
-
-        <!-- Main Dashboard Grid -->
-        <section class="dashboard-grid">
-
-            <!-- Recent Transactions -->
-            <div class="content-card transaction-card">
-
-                <div class="card-header">
-                    <div>
-                        <h3>รายการยืม-คืนล่าสุด</h3>
-                        <p>ติดตามรายการเคลื่อนไหวของห้องสมุด</p>
-                    </div>
-
-                    <a href="loans/history.php" class="view-all">
-                        ดูทั้งหมด
-                        <i data-lucide="arrow-up-right"></i>
-                    </a>
-                </div>
-
-
-                <div class="table-wrapper">
-
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>สมาชิก</th>
-                                <th>หนังสือ</th>
-                                <th>วันที่ยืม</th>
-                                <th>กำหนดคืน</th>
-                                <th>สถานะ</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            <tr>
-                                <td>
-                                    <div class="member-cell">
-                                        <div class="table-avatar avatar-orange">N</div>
-                                        <div>
-                                            <strong>นรินทร์ ใจดี</strong>
-                                            <span>MB001</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Atomic Habits</td>
-                                <td>17 ธ.ค. 2569</td>
-                                <td>24 ธ.ค. 2569</td>
-                                <td><span class="status borrowed">กำลังยืม</span></td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    <div class="member-cell">
-                                        <div class="table-avatar avatar-gray">P</div>
-                                        <div>
-                                            <strong>พิมพ์ชนก แก้วใส</strong>
-                                            <span>MB002</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Clean Code</td>
-                                <td>16 ธ.ค. 2569</td>
-                                <td>23 ธ.ค. 2569</td>
-                                <td><span class="status returned">คืนแล้ว</span></td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    <div class="member-cell">
-                                        <div class="table-avatar avatar-black">K</div>
-                                        <div>
-                                            <strong>กิตติพงษ์ สุขใจ</strong>
-                                            <span>MB003</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Rich Dad Poor Dad</td>
-                                <td>10 ธ.ค. 2569</td>
-                                <td>17 ธ.ค. 2569</td>
-                                <td><span class="status overdue">เกินกำหนด</span></td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    <div class="member-cell">
-                                        <div class="table-avatar avatar-orange">S</div>
-                                        <div>
-                                            <strong>สุภาวดี มีสุข</strong>
-                                            <span>MB004</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Design Patterns</td>
-                                <td>15 ธ.ค. 2569</td>
-                                <td>22 ธ.ค. 2569</td>
-                                <td><span class="status borrowed">กำลังยืม</span></td>
-                            </tr>
-
-                        </tbody>
-                    </table>
-
-                </div>
-
+            <div class="date-pill">
+                <i data-lucide="calendar-days"></i>
+                <span id="current-date">วันนี้</span>
             </div>
+        </div>
 
-
-            <!-- Quick Actions -->
-            <div class="content-card quick-card">
-
-                <div class="card-header">
-                    <div>
-                        <h3>เมนูด่วน</h3>
-                        <p>เข้าถึงการทำงานได้อย่างรวดเร็ว</p>
-                    </div>
-                </div>
-
-                <div class="quick-actions">
-
-                    <a href="books/add.php" class="quick-action">
-                        <div class="quick-icon orange-bg">
-                            <i data-lucide="book-plus"></i>
-                        </div>
-                        <div>
-                            <strong>เพิ่มหนังสือ</strong>
-                            <span>เพิ่มข้อมูลหนังสือใหม่</span>
-                        </div>
-                        <i data-lucide="chevron-right" class="action-arrow"></i>
-                    </a>
-
-                    <a href="members/add.php" class="quick-action">
-                        <div class="quick-icon gray-bg">
-                            <i data-lucide="user-plus"></i>
-                        </div>
-                        <div>
-                            <strong>เพิ่มสมาชิก</strong>
-                            <span>ลงทะเบียนสมาชิกใหม่</span>
-                        </div>
-                        <i data-lucide="chevron-right" class="action-arrow"></i>
-                    </a>
-
-                    <a href="loans/borrow.php" class="quick-action">
-                        <div class="quick-icon black-bg">
-                            <i data-lucide="book-up"></i>
-                        </div>
-                        <div>
-                            <strong>ทำรายการยืม</strong>
-                            <span>บันทึกการยืมหนังสือ</span>
-                        </div>
-                        <i data-lucide="chevron-right" class="action-arrow"></i>
-                    </a>
-
-                    <a href="loans/return.php" class="quick-action">
-                        <div class="quick-icon green-bg">
-                            <i data-lucide="book-down"></i>
-                        </div>
-                        <div>
-                            <strong>ทำรายการคืน</strong>
-                            <span>บันทึกการคืนหนังสือ</span>
-                        </div>
-                        <i data-lucide="chevron-right" class="action-arrow"></i>
-                    </a>
-
-                </div>
-
+        <div class="filter-bar">
+            <div class="search-input-box">
+                <i data-lucide="search"></i>
+                <input type="search" id="homeSearch" placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง หรือ ISBN...">
             </div>
+            <select id="homeCategory">
+                <option value="0">ทุกหมวดหมู่</option>
+            </select>
+            <select id="homeStatus">
+                <option value="">ทุกสถานะ</option>
+                <option value="available">พร้อมให้ยืม</option>
+                <option value="borrowed">ถูกยืมแล้ว</option>
+            </select>
+        </div>
 
+        <div id="homeAlert" class="inline-alert" hidden></div>
 
-            <!-- Book Categories -->
-            <div class="content-card category-card">
+        <div class="book-grid" id="homeBookGrid">
+            <div class="loading-box">กำลังโหลดรายการหนังสือจากฐานข้อมูล...</div>
+        </div>
 
-                <div class="card-header">
-                    <div>
-                        <h3>หมวดหมู่หนังสือ</h3>
-                        <p>สัดส่วนหนังสือในห้องสมุด</p>
-                    </div>
+        <div class="empty-state" id="homeEmpty" hidden>
+            <i data-lucide="search-x"></i>
+            <p>ไม่พบหนังสือที่ตรงกับเงื่อนไขการค้นหา</p>
+        </div>
+    </section>
 
-                    <i data-lucide="chart-pie" class="header-icon"></i>
-                </div>
-
-                <div class="category-list">
-
-                    <div class="category-item">
-                        <div class="category-info">
-                            <span class="category-color orange"></span>
-                            <span>เทคโนโลยี</span>
-                            <strong>320 เล่ม</strong>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress orange-progress" style="width: 80%"></div>
-                        </div>
-                    </div>
-
-                    <div class="category-item">
-                        <div class="category-info">
-                            <span class="category-color black"></span>
-                            <span>ธุรกิจ</span>
-                            <strong>250 เล่ม</strong>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress black-progress" style="width: 65%"></div>
-                        </div>
-                    </div>
-
-                    <div class="category-item">
-                        <div class="category-info">
-                            <span class="category-color gray"></span>
-                            <span>วรรณกรรม</span>
-                            <strong>180 เล่ม</strong>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress gray-progress" style="width: 45%"></div>
-                        </div>
-                    </div>
-
-                    <div class="category-item">
-                        <div class="category-info">
-                            <span class="category-color yellow"></span>
-                            <span>การศึกษา</span>
-                            <strong>150 เล่ม</strong>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress yellow-progress" style="width: 38%"></div>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- System Note -->
-            <div class="notice-card">
-
-                <div class="notice-icon">
-                    <i data-lucide="lightbulb"></i>
-                </div>
-
-                <div>
-                    <span class="notice-label">REMINDER</span>
-                    <h3>อย่าลืมติดตามหนังสือที่เกินกำหนด</h3>
-                    <p>ขณะนี้มีหนังสือ 12 รายการที่เกินกำหนดคืน กรุณาตรวจสอบรายการเพื่อดำเนินการต่อ</p>
-
-                    <a href="loans/history.php">
-                        ตรวจสอบรายการ
-                        <i data-lucide="arrow-up-right"></i>
-                    </a>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <footer class="footer">
-            <span>© 2026 Bookroom Library Management System</span>
-            <span>Designed for better library management.</span>
-        </footer>
-
-    </main>
-
+    <footer class="home-footer">
+        <span>© 2026 Bookroom Mobile Library System</span>
+        <span>PHP + MySQL (InnoDB)</span>
+    </footer>
 </div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav" aria-label="เมนูหลักมือถือ">
+    <a href="index.html" class="mobile-nav-item active">
+        <i data-lucide="home"></i>
+        <span>หน้าหลัก</span>
+    </a>
+    <a href="#catalog" class="mobile-nav-item">
+        <i data-lucide="book-open"></i>
+        <span>หนังสือ</span>
+    </a>
+    <a href="login.html?role=member" class="mobile-nav-item" id="mobileAuthLink">
+        <i data-lucide="log-in"></i>
+        <span>เข้าสู่ระบบ</span>
+    </a>
+    <a href="register.html" class="mobile-nav-item" id="mobileRegisterLink">
+        <i data-lucide="user-plus"></i>
+        <span>สมัคร</span>
+    </a>
+</nav>
+
+<script src="index.js"></script>
 </body>
 </html>

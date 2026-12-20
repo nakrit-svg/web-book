@@ -86,7 +86,9 @@
             </div>
 
 
-            <form action="register.php" method="POST" id="registerForm">
+            <div id="registerAlert" class="auth-alert" hidden></div>
+
+            <form action="php/api/register.php" method="POST" id="registerForm" novalidate>
 
                 <!-- Full Name -->
                 <div class="form-group">
@@ -282,5 +284,6 @@
     </main>
 
 </div>
+<script src="register.js"></script>
 </body>
 </html>

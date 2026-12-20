@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="#F6A21A">
     <title>Bookroom | Member Dashboard</title>
 
     <link rel="stylesheet" href="member.css">
@@ -27,7 +26,6 @@
             <div class="brand-icon">
                 <i data-lucide="book-open"></i>
             </div>
-
             <div>
                 <h2>Bookroom</h2>
                 <span>YOUR DIGITAL LIBRARY</span>
@@ -37,497 +35,196 @@
         <div class="nav-label">LIBRARY</div>
 
         <nav class="member-nav">
-
-            <a href="member.html" class="nav-item active">
-                <i data-lucide="layout-dashboard"></i>
-                <span>หน้าหลัก</span>
+            <a href="index.html" class="nav-item">
+                <i data-lucide="home"></i>
+                <span>หน้าหลักระบบ</span>
             </a>
 
-            <a href="#catalog" class="nav-item">
-                <i data-lucide="search"></i>
-                <span>ค้นหาหนังสือ</span>
+            <a href="#catalog" class="nav-item active">
+                <i data-lucide="book-plus"></i>
+                <span>ยืมหนังสือ / ค้นหา</span>
             </a>
 
             <a href="#my-books" class="nav-item">
-                <i data-lucide="book-marked"></i>
-                <span>หนังสือที่กำลังยืม</span>
+                <i data-lucide="book-check"></i>
+                <span>คืนหนังสือ</span>
             </a>
 
             <a href="#history" class="nav-item">
                 <i data-lucide="history"></i>
-                <span>ประวัติการยืม</span>
+                <span>ประวัติการยืม-คืน</span>
             </a>
-
         </nav>
 
         <div class="nav-label">ACCOUNT</div>
 
         <nav class="member-nav">
-
-            <a href="#profile" class="nav-item">
+            <a href="#profile" class="nav-item" id="profileNavLink">
                 <i data-lucide="user-round"></i>
                 <span>ข้อมูลส่วนตัว</span>
             </a>
 
-            <a href="login.html" class="nav-item logout-link">
+            <a href="#" class="nav-item logout-link" id="sidebarLogoutBtn">
                 <i data-lucide="log-out"></i>
                 <span>ออกจากระบบ</span>
             </a>
-
         </nav>
 
-
         <div class="sidebar-bottom">
-
-            <div class="help-card">
+            <div class="help-card" id="profile">
                 <div class="help-icon">
-                    <i data-lucide="headset"></i>
+                    <i data-lucide="user-check"></i>
                 </div>
-
-                <strong>ต้องการความช่วยเหลือ?</strong>
-
-                <p>ติดต่อเจ้าหน้าที่ห้องสมุดเพื่อสอบถามข้อมูลเพิ่มเติม</p>
-
-                <a href="mailto:library@example.com">
-                    ติดต่อเจ้าหน้าที่
-                    <i data-lucide="arrow-up-right"></i>
-                </a>
+                <strong id="sidebarMemberName">สมาชิก</strong>
+                <p id="sidebarMemberEmail">กำลังโหลดข้อมูล...</p>
             </div>
 
             <div class="sidebar-footer">
                 © 2026 Bookroom
             </div>
-
         </div>
 
     </aside>
-
 
     <!-- Main -->
     <main class="member-main">
 
         <!-- Header -->
         <header class="member-header">
-
             <div class="header-title">
                 <span class="eyebrow">YOUR PERSONAL LIBRARY</span>
-                <h1>สวัสดี, <span id="memberName">ณกฤช</span> 👋</h1>
-                <p>วันนี้คุณอยากอ่านหนังสือเล่มไหนดี?</p>
+                <h1>สวัสดี, <span id="memberName">สมาชิก</span> 👋</h1>
+                <p>เลือกยืมหนังสือ คืนหนังสือ และติดตามประวัติการยืม-คืนของคุณได้ที่นี่</p>
             </div>
 
             <div class="header-actions">
-
                 <div class="today-date">
                     <i data-lucide="calendar-days"></i>
                     <span id="currentDate">วันนี้</span>
                 </div>
 
-                <button class="profile-button" id="profileButton">
-                    <div class="profile-avatar">N</div>
-                    <i data-lucide="chevron-down"></i>
+                <button class="profile-button" id="profileButton" title="ออกจากระบบ">
+                    <div class="profile-avatar" id="memberAvatar">M</div>
+                    <i data-lucide="log-out"></i>
                 </button>
-
             </div>
-
         </header>
 
-
-        <!-- Welcome Banner -->
-        <section class="welcome-banner">
-
-            <div class="welcome-content">
-
-                <span class="banner-label">A NEW CHAPTER BEGINS</span>
-
-                <h2>
-                    Discover something
-                    <span>worth reading.</span>
-                </h2>
-
-                <p>
-                    เปิดโลกแห่งการเรียนรู้ผ่านหนังสือหลากหลายหมวดหมู่
-                    เลือกหนังสือที่คุณสนใจและเริ่มต้นอ่านได้เลย
-                </p>
-
-                <a href="#catalog" class="banner-button">
-                    ค้นหาหนังสือ
-                    <i data-lucide="arrow-right"></i>
-                </a>
-
-            </div>
-
-            <div class="banner-decoration">
-                <div class="banner-circle"></div>
-                <div class="banner-book">
-                    <i data-lucide="book-open"></i>
-                </div>
-            </div>
-
-        </section>
-
+        <!-- Toast / Feedback Banner -->
+        <div id="memberToast" class="member-toast" hidden></div>
 
         <!-- Member Statistics -->
         <section class="member-stats">
-
             <div class="member-stat-card">
-
                 <div class="stat-icon orange-icon">
                     <i data-lucide="book-open"></i>
                 </div>
-
                 <div class="stat-info">
                     <span>หนังสือที่กำลังยืม</span>
-                    <h3>02 <small>เล่ม</small></h3>
+                    <h3><span id="statActive">0</span> <small>เล่ม</small></h3>
                 </div>
-
                 <span class="stat-number">01</span>
-
             </div>
 
-
             <div class="member-stat-card">
-
                 <div class="stat-icon black-icon">
                     <i data-lucide="check-circle"></i>
                 </div>
-
                 <div class="stat-info">
                     <span>คืนหนังสือแล้ว</span>
-                    <h3>08 <small>เล่ม</small></h3>
+                    <h3><span id="statReturned">0</span> <small>เล่ม</small></h3>
                 </div>
-
                 <span class="stat-number">02</span>
-
             </div>
 
-
             <div class="member-stat-card">
-
                 <div class="stat-icon red-icon">
                     <i data-lucide="clock"></i>
                 </div>
-
                 <div class="stat-info">
-                    <span>ใกล้ครบกำหนดคืน</span>
-                    <h3>01 <small>รายการ</small></h3>
+                    <span>ใกล้ครบ/เกินกำหนด</span>
+                    <h3><span id="statDueSoon">0</span> <small>รายการ</small></h3>
                 </div>
-
                 <span class="stat-number">03</span>
-
             </div>
-
         </section>
 
-
-        <!-- Current Borrowing -->
+        <!-- Current Borrowing / Return Book Screen (2.2.9) -->
         <section class="section-block" id="my-books">
-
             <div class="section-heading">
-
                 <div>
-                    <span class="section-eyebrow">YOUR READING LIST</span>
-                    <h2>หนังสือที่กำลังยืม</h2>
-                    <p>ติดตามกำหนดคืนหนังสือของคุณ</p>
+                    <span class="section-eyebrow">RETURN BOOKS</span>
+                    <h2>หนังสือที่กำลังยืม (คืนหนังสือ)</h2>
+                    <p>ตรวจสอบกำหนดคืนและกดปุ่ม "คืนหนังสือ" เมื่อต้องการส่งคืน</p>
                 </div>
 
                 <a href="#history" class="text-link">
                     ดูประวัติทั้งหมด
                     <i data-lucide="arrow-up-right"></i>
                 </a>
-
             </div>
 
-
-            <div class="borrow-list">
-
-                <div class="borrow-item">
-
-                    <div class="borrow-cover cover-one">
-                        <span>ATOMIC<br>HABITS</span>
-                        <small>JAMES CLEAR</small>
-                    </div>
-
-                    <div class="borrow-info">
-
-                        <div>
-                            <span class="book-category">SELF DEVELOPMENT</span>
-                            <h3>Atomic Habits</h3>
-                            <p>James Clear</p>
-                        </div>
-
-                        <div class="due-info">
-                            <span>กำหนดคืน</span>
-                            <strong>24 ธันวาคม 2569</strong>
-                        </div>
-
-                    </div>
-
-                    <div class="borrow-status">
-                        <span class="status-badge due-soon">ใกล้ครบกำหนด</span>
-                        <span class="days-left">เหลือ 7 วัน</span>
-                    </div>
-
-                </div>
-
-
-                <div class="borrow-item">
-
-                    <div class="borrow-cover cover-two">
-                        <span>CLEAN<br>CODE</span>
-                        <small>ROBERT C. MARTIN</small>
-                    </div>
-
-                    <div class="borrow-info">
-
-                        <div>
-                            <span class="book-category">TECHNOLOGY</span>
-                            <h3>Clean Code</h3>
-                            <p>Robert C. Martin</p>
-                        </div>
-
-                        <div class="due-info">
-                            <span>กำหนดคืน</span>
-                            <strong>30 ธันวาคม 2569</strong>
-                        </div>
-
-                    </div>
-
-                    <div class="borrow-status">
-                        <span class="status-badge normal">กำลังยืม</span>
-                        <span class="days-left">เหลือ 13 วัน</span>
-                    </div>
-
-                </div>
-
+            <div class="borrow-list" id="activeLoansList">
+                <div class="empty-inline">กำลังโหลดรายการที่กำลังยืม...</div>
             </div>
-
         </section>
 
-
-        <!-- Book Catalog -->
+        <!-- Book Catalog / Borrow Book Screen (2.2.6 - 2.2.8) -->
         <section class="section-block" id="catalog">
-
             <div class="section-heading">
-
                 <div>
-                    <span class="section-eyebrow">EXPLORE OUR COLLECTION</span>
-                    <h2>หนังสือแนะนำ</h2>
-                    <p>เลือกอ่านหนังสือที่น่าสนใจจากห้องสมุด</p>
+                    <span class="section-eyebrow">BORROW BOOKS</span>
+                    <h2>รายการหนังสือทั้งหมด (ยืมหนังสือ)</h2>
+                    <p>เลือกหนังสือที่มีสถานะ "พร้อมให้ยืม" เพื่อทำรายการยืมได้ทันที</p>
                 </div>
-
-                <a href="books/index.php" class="text-link">
-                    ดูหนังสือทั้งหมด
-                    <i data-lucide="arrow-up-right"></i>
-                </a>
-
             </div>
 
-
-            <!-- Search -->
             <div class="catalog-toolbar">
-
                 <div class="search-box">
                     <i data-lucide="search"></i>
-
                     <input
                         type="search"
                         id="bookSearch"
-                        placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง หรือหมวดหมู่..."
+                        placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง หมวดหมู่ หรือ ISBN..."
                     >
                 </div>
 
                 <select id="categoryFilter">
-                    <option value="all">ทุกหมวดหมู่</option>
-                    <option value="technology">เทคโนโลยี</option>
-                    <option value="business">ธุรกิจ</option>
-                    <option value="development">พัฒนาตนเอง</option>
-                    <option value="literature">วรรณกรรม</option>
+                    <option value="0">ทุกหมวดหมู่</option>
                 </select>
 
+                <select id="statusFilter">
+                    <option value="">ทุกสถานะ</option>
+                    <option value="available">ว่าง (พร้อมให้ยืม)</option>
+                    <option value="borrowed">ถูกยืมแล้ว</option>
+                </select>
             </div>
 
-
-            <!-- Book Cards -->
             <div class="book-grid" id="bookGrid">
-
-                <article class="book-card"
-                    data-category="development"
-                    data-search="atomic habits james clear พัฒนาตนเอง">
-
-                    <div class="book-cover cover-one">
-                        <span>ATOMIC<br>HABITS</span>
-                        <small>JAMES CLEAR</small>
-                        <span class="cover-decoration">01</span>
-                    </div>
-
-                    <div class="book-details">
-                        <span class="book-category">พัฒนาตนเอง</span>
-                        <h3>Atomic Habits</h3>
-                        <p>James Clear</p>
-
-                        <div class="book-card-footer">
-                            <span class="available">
-                                <i data-lucide="check-circle"></i>
-                                พร้อมให้ยืม
-                            </span>
-
-                            <button class="detail-button"
-                                onclick="showBook('Atomic Habits', 'James Clear', 'หนังสือเกี่ยวกับการสร้างนิสัยที่ดีและการพัฒนาตนเองอย่างต่อเนื่อง')">
-                                <i data-lucide="arrow-up-right"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                </article>
-
-
-                <article class="book-card"
-                    data-category="technology"
-                    data-search="clean code robert martin เทคโนโลยี programming">
-
-                    <div class="book-cover cover-two">
-                        <span>CLEAN<br>CODE</span>
-                        <small>ROBERT C. MARTIN</small>
-                        <span class="cover-decoration">02</span>
-                    </div>
-
-                    <div class="book-details">
-                        <span class="book-category">เทคโนโลยี</span>
-                        <h3>Clean Code</h3>
-                        <p>Robert C. Martin</p>
-
-                        <div class="book-card-footer">
-                            <span class="available">
-                                <i data-lucide="check-circle"></i>
-                                พร้อมให้ยืม
-                            </span>
-
-                            <button class="detail-button"
-                                onclick="showBook('Clean Code', 'Robert C. Martin', 'หนังสือเกี่ยวกับแนวทางการเขียนโปรแกรมที่มีคุณภาพและดูแลรักษาได้ง่าย')">
-                                <i data-lucide="arrow-up-right"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                </article>
-
-
-                <article class="book-card"
-                    data-category="business"
-                    data-search="rich dad poor dad robert kiyosaki ธุรกิจ">
-
-                    <div class="book-cover cover-three">
-                        <span>RICH DAD<br>POOR DAD</span>
-                        <small>ROBERT KIYOSAKI</small>
-                        <span class="cover-decoration">03</span>
-                    </div>
-
-                    <div class="book-details">
-                        <span class="book-category">ธุรกิจ</span>
-                        <h3>Rich Dad Poor Dad</h3>
-                        <p>Robert Kiyosaki</p>
-
-                        <div class="book-card-footer">
-                            <span class="available">
-                                <i data-lucide="check-circle"></i>
-                                พร้อมให้ยืม
-                            </span>
-
-                            <button class="detail-button"
-                                onclick="showBook('Rich Dad Poor Dad', 'Robert Kiyosaki', 'หนังสือเกี่ยวกับแนวคิดทางการเงินและการสร้างความเข้าใจด้านการลงทุน')">
-                                <i data-lucide="arrow-up-right"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                </article>
-
-
-                <article class="book-card"
-                    data-category="literature"
-                    data-search="the little prince antoine literature วรรณกรรม">
-
-                    <div class="book-cover cover-four">
-                        <span>THE LITTLE<br>PRINCE</span>
-                        <small>ANTOINE DE SAINT-EXUPÉRY</small>
-                        <span class="cover-decoration">04</span>
-                    </div>
-
-                    <div class="book-details">
-                        <span class="book-category">วรรณกรรม</span>
-                        <h3>The Little Prince</h3>
-                        <p>Antoine de Saint-Exupéry</p>
-
-                        <div class="book-card-footer">
-                            <span class="unavailable">
-                                <i data-lucide="clock"></i>
-                                ถูกยืมแล้ว
-                            </span>
-
-                            <button class="detail-button"
-                                onclick="showBook('The Little Prince', 'Antoine de Saint-Exupéry', 'วรรณกรรมคลาสสิกเกี่ยวกับมิตรภาพและการมองโลก')">
-                                <i data-lucide="arrow-up-right"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                </article>
-
+                <div class="empty-inline">กำลังโหลดรายการหนังสือ...</div>
             </div>
 
             <div id="emptyBooks" class="empty-books" hidden>
                 <i data-lucide="search-x"></i>
                 <p>ไม่พบหนังสือที่ค้นหา</p>
             </div>
-
         </section>
 
-
-        <!-- History -->
+        <!-- Borrowing & Returning History (2.2.10) -->
         <section class="section-block" id="history">
-
             <div class="section-heading">
                 <div>
                     <span class="section-eyebrow">BORROWING RECORDS</span>
-                    <h2>ประวัติการยืมล่าสุด</h2>
-                    <p>รายการยืมและคืนหนังสือที่ผ่านมา</p>
+                    <h2>ประวัติการยืม-คืนหนังสือ</h2>
+                    <p>บันทึกการยืมและคืนหนังสือทั้งหมดของคุณจากฐานข้อมูล</p>
                 </div>
             </div>
 
-            <div class="history-card">
-
-                <div class="history-row">
-                    <div class="history-icon returned-icon">
-                        <i data-lucide="book-check"></i>
-                    </div>
-
-                    <div class="history-info">
-                        <strong>Introduction to Algorithms</strong>
-                        <span>วันที่คืน 12 ธันวาคม 2569</span>
-                    </div>
-
-                    <span class="status-badge normal">คืนแล้ว</span>
-                </div>
-
-                <div class="history-row">
-                    <div class="history-icon returned-icon">
-                        <i data-lucide="book-check"></i>
-                    </div>
-
-                    <div class="history-info">
-                        <strong>Think and Grow Rich</strong>
-                        <span>วันที่คืน 5 ธันวาคม 2569</span>
-                    </div>
-
-                    <span class="status-badge normal">คืนแล้ว</span>
-                </div>
-
+            <div class="history-card" id="historyList">
+                <div class="empty-inline">กำลังโหลดประวัติการยืม-คืน...</div>
             </div>
-
         </section>
 
-
-        <!-- Footer -->
         <footer class="member-footer">
             <span>© 2026 Bookroom Library Management System</span>
             <span>Read more. Learn more. Grow more.</span>
@@ -537,37 +234,67 @@
 
 </div>
 
-
-<!-- Book Detail Modal -->
+<!-- Borrow Book Modal (2.2.8) -->
 <div class="modal-overlay" id="bookModal">
-
     <div class="book-modal">
-
-        <button class="modal-close" onclick="closeBook()">
+        <button class="modal-close" onclick="closeBook()" aria-label="ปิด">
             <i data-lucide="x"></i>
         </button>
 
-        <span class="section-eyebrow">BOOK INFORMATION</span>
-
+        <span class="section-eyebrow">BORROW BOOK</span>
         <h2 id="modalTitle">Book Title</h2>
-
         <p id="modalAuthor">Author</p>
+        <p id="modalMeta" class="modal-meta"></p>
 
         <div class="modal-divider"></div>
 
         <p id="modalDescription"></p>
 
-        <div class="modal-note">
-            <i data-lucide="info"></i>
-            การยืมหนังสือจะต้องผ่านการตรวจสอบสถานะและจำนวนหนังสือคงเหลือ
+        <div class="modal-borrow-form" id="modalBorrowForm">
+            <label for="borrowDays">ระยะเวลายืมหนังสือ</label>
+            <select id="borrowDays">
+                <option value="3">3 วัน</option>
+                <option value="7" selected>7 วัน (มาตรฐาน)</option>
+                <option value="14">14 วัน</option>
+            </select>
         </div>
 
-        <button class="submit-modal" onclick="closeBook()">
-            ปิดรายละเอียด
-        </button>
+        <div class="modal-note" id="modalNote">
+            <i data-lucide="info"></i>
+            <span id="modalNoteText">เมื่อกดยืนยัน ระบบจะบันทึกการยืมและเปลี่ยนสถานะหนังสือเป็น "ถูกยืมแล้ว"</span>
+        </div>
 
+        <div class="modal-actions">
+            <button type="button" class="btn-modal-secondary" onclick="closeBook()">ปิด</button>
+            <button type="button" class="submit-modal" id="confirmBorrowBtn">ยืนยันการยืมหนังสือ</button>
+        </div>
     </div>
-
 </div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav" aria-label="เมนูสมาชิกมือถือ">
+    <a href="index.html" class="mobile-nav-item">
+        <i data-lucide="home"></i>
+        <span>หน้าหลัก</span>
+    </a>
+    <a href="#catalog" class="mobile-nav-item active">
+        <i data-lucide="book-plus"></i>
+        <span>ยืมหนังสือ</span>
+    </a>
+    <a href="#my-books" class="mobile-nav-item">
+        <i data-lucide="book-check"></i>
+        <span>คืนหนังสือ</span>
+    </a>
+    <a href="#history" class="mobile-nav-item">
+        <i data-lucide="history"></i>
+        <span>ประวัติ</span>
+    </a>
+    <a href="#" class="mobile-nav-item" id="mobileLogoutBtn">
+        <i data-lucide="log-out"></i>
+        <span>ออก</span>
+    </a>
+</nav>
+
+<script src="member.js"></script>
 </body>
 </html>

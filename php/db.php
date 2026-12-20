@@ -1,23 +1,30 @@
-
 <?php
-$host = "localhost";
-$dbname = "bookroom";
-$dbuser = "root";
-$dbpass = ""; // ใส่รหัสผ่าน MySQL ของคุณ
+// การเชื่อมต่อฐานข้อมูล MySQL ด้วย PDO (รองรับ PHP 7.3+)
+$host = getenv('DB_HOST') !== false ? getenv('DB_HOST') : 'localhost';
+$dbname = getenv('DB_NAME') !== false ? getenv('DB_NAME') : 'bookroom';
+$dbuser = getenv('DB_USER') !== false ? getenv('DB_USER') : 'root';
+$dbpass = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '12345678'; // รหัสผ่าน MySQL ของ AppServ
 
 try {
     $conn = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8",
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
         $dbuser,
-        $dbpass
+        $dbpass,
+        array(
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false
+        )
     );
-
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-    $conn->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
-
 } catch (PDOException $e) {
-    error_log($e->getMessage());
-    exit("ไม่สามารถเชื่อมต่อฐานข้อมูลได้");
+    error_log('Bookroom DB Error: ' . $e->getMessage());
+    if (!headers_sent()) {
+        header('Content-Type: application/json; charset=utf-8');
+        http_response_code(500);
+    }
+    echo json_encode(array(
+        'success' => false,
+        'message' => 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาตรวจสอบการตั้งค่า MySQL ใน php/db.php'
+    ), JSON_UNESCAPED_UNICODE);
+    exit;
 }
-?>

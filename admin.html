@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="#F6A21A">
+    <title>Bookroom | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="book-open"></i>
+            </div>
+            <div class="brand-name">
+                <h2>Bookroom</h2>
+                <span>ADMIN PANEL</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav class="sidebar-menu">
+            <button type="button" class="menu-item active" data-tab="overview">
+                <i data-lucide="layout-dashboard"></i>
+                <span>ภาพรวมระบบ</span>
+            </button>
+
+            <button type="button" class="menu-item" data-tab="books">
+                <i data-lucide="book-plus"></i>
+                <span>เพิ่ม / จัดการหนังสือ</span>
+            </button>
+
+            <button type="button" class="menu-item" data-tab="members">
+                <i data-lucide="users"></i>
+                <span>ข้อมูลสมาชิก</span>
+            </button>
+
+            <button type="button" class="menu-item" data-tab="loans">
+                <i data-lucide="book-copy"></i>
+                <span>หนังสือที่ถูกยืม</span>
+            </button>
+
+            <div class="menu-divider"></div>
+
+            <a href="index.html" class="menu-item">
+                <i data-lucide="home"></i>
+                <span>หน้าหลักระบบ</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="avatar" id="adminAvatar">A</div>
+                <div class="admin-info">
+                    <strong id="adminName">Administrator</strong>
+                    <span>ผู้ดูแลระบบ</span>
+                </div>
+            </div>
+
+            <a href="#" class="logout" id="adminLogoutBtn">
+                <i data-lucide="log-out"></i>
+                <span>ออกจากระบบ</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <span class="eyebrow">LIBRARY MANAGEMENT SYSTEM</span>
+                <h1>สวัสดี, <span id="adminHeaderName">ผู้ดูแลระบบ</span></h1>
+                <p>จัดการข้อมูลหนังสือ สมาชิก และติดตามรายการหนังสือที่ถูกยืมแบบเรียลไทม์</p>
+            </div>
+
+            <div class="header-right">
+                <div class="date-display">
+                    <i data-lucide="calendar-days"></i>
+                    <span id="current-date">วันนี้</span>
+                </div>
+
+                <button type="button" class="add-button" title="เพิ่มหนังสือใหม่" onclick="switchTab('books')">
+                    <i data-lucide="plus"></i>
+                </button>
+            </div>
+        </header>
+
+        <div id="adminToast" class="admin-toast" hidden></div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div id="tab-overview" class="admin-tab-panel active">
+            <section class="overview-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>ภาพรวมระบบ</h2>
+                        <p>สรุปข้อมูลจริงจากฐานข้อมูลห้องสมุด</p>
+                    </div>
+                    <span class="update-label">
+                        <span class="status-dot"></span>
+                        เชื่อมต่อฐานข้อมูลแล้ว
+                    </span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card orange-card">
+                        <div class="stat-top">
+                            <div class="stat-icon"><i data-lucide="book-open"></i></div>
+                            <span class="stat-tag">BOOKS</span>
+                        </div>
+                        <div class="stat-number" id="statTotalBooks">0</div>
+                        <div class="stat-description">หนังสือทั้งหมด</div>
+                        <div class="stat-footer">
+                            <span>รายการหนังสือในระบบ</span>
+                            <i data-lucide="arrow-up-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon light-orange"><i data-lucide="book-check"></i></div>
+                            <span class="stat-tag">AVAILABLE</span>
+                        </div>
+                        <div class="stat-number" id="statAvailableBooks">0</div>
+                        <div class="stat-description">หนังสือพร้อมให้ยืม</div>
+                        <div class="stat-footer">
+                            <span>สถานะว่างในคลัง</span>
+                            <i data-lucide="arrow-up-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon dark-icon"><i data-lucide="book-copy"></i></div>
+                            <span class="stat-tag">BORROWED</span>
+                        </div>
+                        <div class="stat-number" id="statBorrowedBooks">0</div>
+                        <div class="stat-description">หนังสือที่ถูกยืม</div>
+                        <div class="stat-footer">
+                            <span>รายการที่ยังไม่คืน</span>
+                            <i data-lucide="arrow-up-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon red-icon"><i data-lucide="alert-circle"></i></div>
+                            <span class="stat-tag">OVERDUE</span>
+                        </div>
+                        <div class="stat-number" id="statOverdueLoans">0</div>
+                        <div class="stat-description">เกินกำหนดคืน</div>
+                        <div class="stat-footer">
+                            <span>สมาชิกทั้งหมด: <b id="statTotalMembers">0</b> คน</span>
+                            <i data-lucide="users"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <!-- Recent Transactions -->
+                <div class="content-card transaction-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>รายการยืม-คืนล่าสุด</h3>
+                            <p>ติดตามรายการเคลื่อนไหวของห้องสมุด</p>
+                        </div>
+                        <button type="button" class="view-all btn-link-reset" onclick="switchTab('loans')">
+                            ดูทั้งหมด <i data-lucide="arrow-up-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>สมาชิก</th>
+                                    <th>หนังสือ</th>
+                                    <th>วันที่ยืม</th>
+                                    <th>กำหนดคืน</th>
+                                    <th>สถานะ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentLoansBody">
+                                <tr><td colspan="5" class="table-empty">กำลังโหลดข้อมูล...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="content-card quick-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>เมนูด่วน</h3>
+                            <p>เข้าถึงการทำงานของผู้ดูแลระบบ</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <button type="button" class="quick-action btn-block-reset" onclick="switchTab('books')">
+                            <div class="quick-icon orange-bg"><i data-lucide="book-plus"></i></div>
+                            <div>
+                                <strong>เพิ่มรายการหนังสือ</strong>
+                                <span>เพิ่มหนังสือใหม่เข้าฐานข้อมูล</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="action-arrow"></i>
+                        </button>
+
+                        <button type="button" class="quick-action btn-block-reset" onclick="switchTab('members')">
+                            <div class="quick-icon gray-bg"><i data-lucide="users"></i></div>
+                            <div>
+                                <strong>แสดงข้อมูลสมาชิก</strong>
+                                <span>ดูรายชื่อและประวัติสมาชิกทั้งหมด</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="action-arrow"></i>
+                        </button>
+
+                        <button type="button" class="quick-action btn-block-reset" onclick="switchTab('loans')">
+                            <div class="quick-icon black-bg"><i data-lucide="book-copy"></i></div>
+                            <div>
+                                <strong>รายการหนังสือที่ถูกยืม</strong>
+                                <span>ตรวจสอบและรับคืนหนังสือ</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="action-arrow"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category Breakdown -->
+                <div class="content-card category-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>หมวดหมู่หนังสือ</h3>
+                            <p>สัดส่วนหนังสือในห้องสมุด</p>
+                        </div>
+                        <i data-lucide="chart-pie" class="header-icon"></i>
+                    </div>
+                    <div class="category-list" id="categoryBreakdown">
+                        <div class="table-empty">กำลังโหลด...</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 2: ADD & MANAGE BOOKS (2.2.13) -->
+        <div id="tab-books" class="admin-tab-panel">
+            <section class="content-card admin-form-card">
+                <div class="card-header">
+                    <div>
+                        <h3>เพิ่มรายการหนังสือใหม่</h3>
+                        <p>กรอกข้อมูลหนังสือเพื่อบันทึกลงในฐานข้อมูล</p>
+                    </div>
+                </div>
+
+                <form id="addBookForm" class="admin-form" novalidate>
+                    <div class="admin-form-grid">
+                        <div class="admin-field">
+                            <label for="bookTitle">ชื่อหนังสือ *</label>
+                            <input type="text" id="bookTitle" placeholder="เช่น Software Engineering" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="bookAuthor">ชื่อผู้แต่ง *</label>
+                            <input type="text" id="bookAuthor" placeholder="เช่น Ian Sommerville" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="bookIsbn">รหัส ISBN *</label>
+                            <input type="text" id="bookIsbn" placeholder="เช่น 978-0133943030" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="bookCategory">หมวดหมู่ *</label>
+                            <select id="bookCategory" required>
+                                <option value="">-- เลือกหมวดหมู่ --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="bookDescription">รายละเอียดหนังสือ</label>
+                        <textarea id="bookDescription" rows="3" placeholder="คำอธิบายสั้นๆ เกี่ยวกับหนังสือ..."></textarea>
+                    </div>
+
+                    <button type="submit" class="admin-submit-btn">
+                        <i data-lucide="plus-circle"></i>
+                        บันทึกเพิ่มหนังสือ
+                    </button>
+                </form>
+            </section>
+
+            <section class="content-card" style="margin-top: 16px;">
+                <div class="card-header">
+                    <div>
+                        <h3>รายการหนังสือทั้งหมดในฐานข้อมูล</h3>
+                        <p>ตรวจสอบสถานะและจัดการรายการหนังสือ</p>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ISBN</th>
+                                <th>ชื่อหนังสือ / ผู้แต่ง</th>
+                                <th>หมวดหมู่</th>
+                                <th>สถานะ</th>
+                                <th>จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminBooksBody">
+                            <tr><td colspan="5" class="table-empty">กำลังโหลด...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 3: MEMBERS LIST (2.2.12) -->
+        <div id="tab-members" class="admin-tab-panel">
+            <section class="content-card">
+                <div class="card-header">
+                    <div>
+                        <h3>ข้อมูลสมาชิกในระบบ</h3>
+                        <p>รายชื่อสมาชิกทั้งหมดจากตาราง users พร้อมจำนวนหนังสือที่ยืม</p>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>สมาชิก</th>
+                                <th>ชื่อผู้ใช้</th>
+                                <th>อีเมล / เบอร์โทร</th>
+                                <th>กำลังยืม</th>
+                                <th>ยืมทั้งหมด</th>
+                                <th>วันที่สมัคร</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminMembersBody">
+                            <tr><td colspan="6" class="table-empty">กำลังโหลดข้อมูลสมาชิก...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 4: BORROWED BOOKS (2.2.14) -->
+        <div id="tab-loans" class="admin-tab-panel">
+            <section class="content-card">
+                <div class="card-header">
+                    <div>
+                        <h3>รายการหนังสือที่ถูกยืม</h3>
+                        <p>ติดตามหนังสือที่อยู่ระหว่างการยืมและเกินกำหนดคืน</p>
+                    </div>
+
+                    <select id="loanFilterSelect" class="admin-filter-select">
+                        <option value="active">กำลังถูกยืม / เกินกำหนด</option>
+                        <option value="overdue">เกินกำหนดคืนเท่านั้น</option>
+                        <option value="returned">คืนแล้ว</option>
+                        <option value="all">ทั้งหมด</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ผู้ยืม</th>
+                                <th>หนังสือ</th>
+                                <th>วันที่ยืม</th>
+                                <th>กำหนดคืน</th>
+                                <th>สถานะ</th>
+                                <th>ดำเนินการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminLoansBody">
+                            <tr><td colspan="6" class="table-empty">กำลังโหลดรายการหนังสือที่ถูกยืม...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <span>© 2026 Bookroom Library Management System</span>
+            <span>Admin Control Panel</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav" aria-label="เมนูผู้ดูแลระบบมือถือ">
+    <button type="button" class="mobile-nav-item active" data-tab="overview">
+        <i data-lucide="layout-dashboard"></i>
+        <span>ภาพรวม</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-tab="books">
+        <i data-lucide="book-plus"></i>
+        <span>เพิ่มหนังสือ</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-tab="members">
+        <i data-lucide="users"></i>
+        <span>สมาชิก</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-tab="loans">
+        <i data-lucide="book-copy"></i>
+        <span>ถูกยืม</span>
+    </button>
+    <button type="button" class="mobile-nav-item" id="mobileAdminLogout">
+        <i data-lucide="log-out"></i>
+        <span>ออก</span>
+    </button>
+</nav>
+
+<script src="admin.js"></script>
+</body>
+</html>

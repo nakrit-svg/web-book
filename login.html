@@ -83,8 +83,16 @@
 
             </div>
 
+            <!-- Role Switcher (Member / Admin) -->
+            <div class="role-tabs" role="tablist" aria-label="เลือกประเภทผู้ใช้งาน">
+                <button type="button" class="role-tab active" data-role="member">สมาชิก (Member)</button>
+                <button type="button" class="role-tab" data-role="admin">ผู้ดูแลระบบ (Admin)</button>
+            </div>
 
-            <form action="login.php" method="POST">
+            <div id="authAlert" class="auth-alert" hidden></div>
+
+            <form action="php/api/login.php" method="POST" id="loginForm" novalidate>
+                <input type="hidden" id="loginRole" name="role" value="member">
 
                 <!-- Username -->
                 <div class="form-group">
@@ -113,7 +121,7 @@
                     <div class="label-row">
                         <label for="password">รหัสผ่าน</label>
 
-                        <a href="forgot-password.php" class="forgot-link">
+                        <a href="#" class="forgot-link" onclick="showAuthAlert('หากลืมรหัสผ่าน กรุณาติดต่อผู้ดูแลระบบห้องสมุดเพื่อรีเซ็ตรหัสผ่าน', 'error'); return false;">
                             ลืมรหัสผ่าน?
                         </a>
                     </div>
@@ -166,6 +174,12 @@
             </form>
 
 
+            <div class="demo-credentials">
+                <strong>บัญชีสำหรับทดสอบ:</strong>
+                <div>สมาชิก: <code>narin</code> / <code>12345678</code></div>
+                <div>ผู้ดูแลระบบ: <code>admin</code> / <code>admin1234</code></div>
+            </div>
+
             <div class="form-divider">
                 <span>หรือ</span>
             </div>
@@ -187,5 +201,6 @@
     </main>
 
 </div>
+<script src="login.js"></script>
 </body>
 </html>
