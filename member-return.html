@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="#F6A21A">
+    <title>Bookroom | คืนหนังสือ</title>
+
+    <link rel="stylesheet" href="member.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body data-page="return">
+
+<div class="member-layout">
+
+    <!-- Sidebar -->
+    <aside class="member-sidebar">
+        <div class="member-brand">
+            <div class="brand-icon">
+                <i data-lucide="book-open"></i>
+            </div>
+            <div>
+                <h2>Bookroom</h2>
+                <span>YOUR DIGITAL LIBRARY</span>
+            </div>
+        </div>
+
+        <div class="nav-label">LIBRARY</div>
+
+        <nav class="member-nav">
+            <a href="index.html" class="nav-item">
+                <i data-lucide="home"></i>
+                <span>หน้าหลักระบบ</span>
+            </a>
+
+            <a href="member.html" class="nav-item">
+                <i data-lucide="book-plus"></i>
+                <span>ยืมหนังสือ / ค้นหา</span>
+            </a>
+
+            <a href="member-return.html" class="nav-item active">
+                <i data-lucide="book-check"></i>
+                <span>คืนหนังสือ</span>
+            </a>
+
+            <a href="member-history.html" class="nav-item">
+                <i data-lucide="history"></i>
+                <span>ประวัติการยืม-คืน</span>
+            </a>
+        </nav>
+
+        <div class="nav-label">ACCOUNT</div>
+
+        <nav class="member-nav">
+            <a href="member-profile.html" class="nav-item">
+                <i data-lucide="user-round"></i>
+                <span>ข้อมูลส่วนตัว</span>
+            </a>
+
+            <a href="#" class="nav-item logout-link" id="sidebarLogoutBtn">
+                <i data-lucide="log-out"></i>
+                <span>ออกจากระบบ</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="member-profile.html" class="help-card help-card-link">
+                <div class="help-icon">
+                    <i data-lucide="user-check"></i>
+                </div>
+                <strong id="sidebarMemberName">สมาชิก</strong>
+                <p id="sidebarMemberEmail">กำลังโหลดข้อมูล...</p>
+            </a>
+
+            <div class="sidebar-footer">
+                © 2026 Bookroom
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="member-main">
+
+        <header class="member-header">
+            <div class="header-title">
+                <span class="eyebrow">RETURN BOOKS</span>
+                <h1>คืนหนังสือ</h1>
+                <p>ตรวจสอบรายการหนังสือที่กำลังยืมและกดคืนหนังสือได้ทันที</p>
+            </div>
+
+            <div class="header-actions">
+                <div class="today-date">
+                    <i data-lucide="calendar-days"></i>
+                    <span id="currentDate">วันนี้</span>
+                </div>
+
+                <a href="member-profile.html" class="profile-button" title="ไปที่โปรไฟล์">
+                    <div class="profile-avatar" id="memberAvatar">M</div>
+                    <i data-lucide="chevron-right"></i>
+                </a>
+            </div>
+        </header>
+
+        <div id="memberToast" class="member-toast" hidden></div>
+
+        <!-- Summary Stats -->
+        <section class="member-stats">
+            <div class="member-stat-card">
+                <div class="stat-icon orange-icon">
+                    <i data-lucide="book-open"></i>
+                </div>
+                <div class="stat-info">
+                    <span>กำลังยืมอยู่</span>
+                    <h3><span id="statActive">00</span> <small>เล่ม</small></h3>
+                </div>
+                <span class="stat-number">01</span>
+            </div>
+
+            <div class="member-stat-card">
+                <div class="stat-icon red-icon">
+                    <i data-lucide="clock"></i>
+                </div>
+                <div class="stat-info">
+                    <span>ใกล้ครบ/เกินกำหนด</span>
+                    <h3><span id="statDueSoon">00</span> <small>รายการ</small></h3>
+                </div>
+                <span class="stat-number">02</span>
+            </div>
+
+            <div class="member-stat-card">
+                <div class="stat-icon black-icon">
+                    <i data-lucide="check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <span>คืนแล้วทั้งหมด</span>
+                    <h3><span id="statReturned">00</span> <small>เล่ม</small></h3>
+                </div>
+                <span class="stat-number">03</span>
+            </div>
+        </section>
+
+        <!-- Active Borrowing List -->
+        <section class="section-block" id="my-books">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">YOUR READING LIST</span>
+                    <h2>รายการหนังสือที่กำลังยืม</h2>
+                    <p>กดปุ่ม "คืนหนังสือ" เพื่อส่งคืนและอัปเดตสถานะหนังสือให้ว่างทันที</p>
+                </div>
+
+                <a href="member.html" class="text-link">
+                    ยืมหนังสือเพิ่ม
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+
+            <div class="borrow-list" id="activeLoansList">
+                <div class="empty-inline">กำลังโหลดรายการที่กำลังยืม...</div>
+            </div>
+        </section>
+
+        <footer class="member-footer">
+            <span>© 2026 Bookroom Library Management System</span>
+            <span>Read more. Learn more. Grow more.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav" aria-label="เมนูสมาชิกมือถือ">
+    <a href="member.html" class="mobile-nav-item">
+        <i data-lucide="book-plus"></i>
+        <span>ยืมหนังสือ</span>
+    </a>
+    <a href="member-return.html" class="mobile-nav-item active">
+        <i data-lucide="book-check"></i>
+        <span>คืนหนังสือ</span>
+    </a>
+    <a href="member-history.html" class="mobile-nav-item">
+        <i data-lucide="history"></i>
+        <span>ประวัติ</span>
+    </a>
+    <a href="member-profile.html" class="mobile-nav-item">
+        <i data-lucide="user-round"></i>
+        <span>โปรไฟล์</span>
+    </a>
+    <a href="#" class="mobile-nav-item" id="mobileLogoutBtn">
+        <i data-lucide="log-out"></i>
+        <span>ออก</span>
+    </a>
+</nav>
+
+<script src="member.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="#F6A21A">
+    <title>Bookroom | ข้อมูลส่วนตัว (Profile)</title>
+
+    <link rel="stylesheet" href="member.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body data-page="profile">
+
+<div class="member-layout">
+
+    <!-- Sidebar -->
+    <aside class="member-sidebar">
+        <div class="member-brand">
+            <div class="brand-icon">
+                <i data-lucide="book-open"></i>
+            </div>
+            <div>
+                <h2>Bookroom</h2>
+                <span>YOUR DIGITAL LIBRARY</span>
+            </div>
+        </div>
+
+        <div class="nav-label">LIBRARY</div>
+
+        <nav class="member-nav">
+            <a href="index.html" class="nav-item">
+                <i data-lucide="home"></i>
+                <span>หน้าหลักระบบ</span>
+            </a>
+
+            <a href="member.html" class="nav-item">
+                <i data-lucide="book-plus"></i>
+                <span>ยืมหนังสือ / ค้นหา</span>
+            </a>
+
+            <a href="member-return.html" class="nav-item">
+                <i data-lucide="book-check"></i>
+                <span>คืนหนังสือ</span>
+            </a>
+
+            <a href="member-history.html" class="nav-item">
+                <i data-lucide="history"></i>
+                <span>ประวัติการยืม-คืน</span>
+            </a>
+        </nav>
+
+        <div class="nav-label">ACCOUNT</div>
+
+        <nav class="member-nav">
+            <a href="member-profile.html" class="nav-item active">
+                <i data-lucide="user-round"></i>
+                <span>ข้อมูลส่วนตัว</span>
+            </a>
+
+            <a href="#" class="nav-item logout-link" id="sidebarLogoutBtn">
+                <i data-lucide="log-out"></i>
+                <span>ออกจากระบบ</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">
+                    <i data-lucide="user-check"></i>
+                </div>
+                <strong id="sidebarMemberName">สมาชิก</strong>
+                <p id="sidebarMemberEmail">กำลังโหลดข้อมูล...</p>
+            </div>
+
+            <div class="sidebar-footer">
+                © 2026 Bookroom
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="member-main">
+
+        <header class="member-header">
+            <div class="header-title">
+                <span class="eyebrow">MEMBER PROFILE</span>
+                <h1>ข้อมูลส่วนตัว</h1>
+                <p>จัดการข้อมูลบัญชีสมาชิกและเปลี่ยนรหัสผ่านของคุณ</p>
+            </div>
+
+            <div class="header-actions">
+                <div class="today-date">
+                    <i data-lucide="calendar-days"></i>
+                    <span id="currentDate">วันนี้</span>
+                </div>
+            </div>
+        </header>
+
+        <div id="memberToast" class="member-toast" hidden></div>
+
+        <!-- Profile Hero Card -->
+        <section class="profile-hero-card">
+            <div class="profile-hero-left">
+                <div class="profile-avatar-lg" id="profileAvatarLg">M</div>
+                <div class="profile-identity">
+                    <span class="profile-role-badge" id="profileRoleBadge">สมาชิก Bookroom</span>
+                    <h2 id="profileDisplayName">กำลังโหลด...</h2>
+                    <p class="profile-username">
+                        <span id="profileUsername">@username</span>
+                        <span>•</span>
+                        <span>รหัสสมาชิก #<span id="profileUserId">-</span></span>
+                    </p>
+                    <p class="profile-joined">
+                        <i data-lucide="calendar"></i>
+                        <span>สมัครสมาชิกเมื่อ <strong id="profileJoinedDate">-</strong></span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="profile-stat-strip">
+                <div class="profile-mini-stat">
+                    <span>กำลังยืม</span>
+                    <strong id="profileStatActive">0</strong>
+                </div>
+                <div class="profile-mini-stat">
+                    <span>คืนแล้ว</span>
+                    <strong id="profileStatReturned">0</strong>
+                </div>
+                <div class="profile-mini-stat">
+                    <span>ยืมทั้งหมด</span>
+                    <strong id="profileStatTotal">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Forms Grid -->
+        <section class="profile-grid">
+
+            <!-- Edit Personal Info -->
+            <div class="profile-card">
+                <div class="profile-card-header">
+                    <div class="profile-card-icon orange-icon">
+                        <i data-lucide="user-pen"></i>
+                    </div>
+                    <div>
+                        <h3>แก้ไขข้อมูลส่วนตัว</h3>
+                        <p>อัปเดตชื่อ-นามสกุล อีเมล และเบอร์โทรศัพท์</p>
+                    </div>
+                </div>
+
+                <form id="profileInfoForm" class="profile-form" novalidate>
+                    <div class="profile-field">
+                        <label for="profUsername">ชื่อผู้ใช้งาน (ไม่สามารถเปลี่ยนได้)</label>
+                        <input type="text" id="profUsername" disabled>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="profFullname">ชื่อ-นามสกุล *</label>
+                        <input type="text" id="profFullname" placeholder="กรอกชื่อ-นามสกุล" required>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="profEmail">อีเมล *</label>
+                        <input type="email" id="profEmail" placeholder="example@email.com" required>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="profPhone">เบอร์โทรศัพท์ (9-10 หลัก) *</label>
+                        <input type="tel" id="profPhone" placeholder="08XXXXXXXX" required>
+                    </div>
+
+                    <button type="submit" class="profile-submit-btn" id="saveProfileBtn">
+                        <i data-lucide="save"></i>
+                        <span>บันทึกข้อมูลส่วนตัว</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Change Password -->
+            <div class="profile-card">
+                <div class="profile-card-header">
+                    <div class="profile-card-icon black-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <div>
+                        <h3>เปลี่ยนรหัสผ่าน</h3>
+                        <p>ตั้งรหัสผ่านใหม่ความยาวอย่างน้อย 8 ตัวอักษร</p>
+                    </div>
+                </div>
+
+                <form id="changePasswordForm" class="profile-form" novalidate>
+                    <div class="profile-field">
+                        <label for="currentPassword">รหัสผ่านปัจจุบัน *</label>
+                        <input type="password" id="currentPassword" placeholder="กรอกรหัสผ่านปัจจุบัน" required>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="newPassword">รหัสผ่านใหม่ *</label>
+                        <input type="password" id="newPassword" placeholder="อย่างน้อย 8 ตัวอักษร" minlength="8" required>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="confirmNewPassword">ยืนยันรหัสผ่านใหม่ *</label>
+                        <input type="password" id="confirmNewPassword" placeholder="กรอกรหัสผ่านใหม่อีกครั้ง" minlength="8" required>
+                    </div>
+
+                    <button type="submit" class="profile-submit-btn dark-btn" id="savePasswordBtn">
+                        <i data-lucide="key-round"></i>
+                        <span>บันทึกรหัสผ่านใหม่</span>
+                    </button>
+                </form>
+            </div>
+
+        </section>
+
+        <footer class="member-footer">
+            <span>© 2026 Bookroom Library Management System</span>
+            <span>Read more. Learn more. Grow more.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav" aria-label="เมนูสมาชิกมือถือ">
+    <a href="member.html" class="mobile-nav-item">
+        <i data-lucide="book-plus"></i>
+        <span>ยืมหนังสือ</span>
+    </a>
+    <a href="member-return.html" class="mobile-nav-item">
+        <i data-lucide="book-check"></i>
+        <span>คืนหนังสือ</span>
+    </a>
+    <a href="member-history.html" class="mobile-nav-item">
+        <i data-lucide="history"></i>
+        <span>ประวัติ</span>
+    </a>
+    <a href="member-profile.html" class="mobile-nav-item active">
+        <i data-lucide="user-round"></i>
+        <span>โปรไฟล์</span>
+    </a>
+    <a href="#" class="mobile-nav-item" id="mobileLogoutBtn">
+        <i data-lucide="log-out"></i>
+        <span>ออก</span>
+    </a>
+</nav>
+
+<script src="member.js"></script>
+</body>
+</html>

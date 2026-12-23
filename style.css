@@ -123,6 +123,12 @@ body {
     color: #74767B;
     font-size: 13px;
     transition: 0.25s ease;
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
 }
 
 .menu-item i {
@@ -1016,15 +1022,6 @@ tbody tr:hover {
 /* =========================================
    ADMIN TABS, FORMS & MOBILE NAV (ADDED)
 ========================================= */
-
-.sidebar-menu button.menu-item {
-    width: 100%;
-    border: none;
-    background: transparent;
-    font-family: inherit;
-    text-align: left;
-    cursor: pointer;
-}
 
 .btn-link-reset {
     border: none;

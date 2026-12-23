@@ -1,5 +1,6 @@
 // Bookroom Home Page - เชื่อมต่อ PHP Backend API
 let currentUser = null;
+let homeBooks = [];
 let categoriesLoaded = false;
 
 function escapeHtml(str) {
@@ -100,7 +101,8 @@ async function loadBooks() {
             categoriesLoaded = true;
         }
 
-        renderBooks(data.books || []);
+        homeBooks = data.books || [];
+        renderBooks(homeBooks);
     } catch (err) {
         alertBox.textContent = err.message;
         alertBox.hidden = false;
@@ -131,11 +133,11 @@ function renderBooks(books) {
             : '<span class="status-pill borrowed"><i data-lucide="clock"></i>ถูกยืมแล้ว</span>';
 
         const btnHtml = isAvailable
-            ? `<a href="${borrowTarget}" class="card-action-btn">ยืมหนังสือ</a>`
-            : `<span class="card-action-btn disabled">ไม่ว่าง</span>`;
+            ? `<a href="${borrowTarget}" class="card-action-btn" onclick="event.stopPropagation()">ยืมหนังสือ</a>`
+            : `<span class="card-action-btn disabled" onclick="event.stopPropagation()">ไม่ว่าง</span>`;
 
         return `
-            <article class="book-card">
+            <article class="book-card" onclick="openHomeBookModal(${book.book_id}, ${idx})" role="button" tabindex="0" title="คลิกเพื่อดูรายละเอียดและเนื้อหาของหนังสือ">
                 <div class="book-cover cover-${idx % 4}">
                     <span class="cover-cat">${escapeHtml(book.category_name)}</span>
                     <strong>${escapeHtml(book.title)}</strong>
@@ -169,4 +171,55 @@ document.addEventListener('DOMContentLoaded', async function () {
     });
     document.getElementById('homeCategory').addEventListener('change', loadBooks);
     document.getElementById('homeStatus').addEventListener('change', loadBooks);
+
+    const homeModal = document.getElementById('homeBookModal');
+    if (homeModal) {
+        homeModal.addEventListener('click', function (e) {
+            if (e.target === this) closeHomeBookModal();
+        });
+    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeHomeBookModal();
+    });
 });
+
+function openHomeBookModal(bookId, idx) {
+    const book = homeBooks.find(function (b) { return Number(b.book_id) === Number(bookId); });
+    if (!book) return;
+
+    const coverEl = document.getElementById('homeModalCover');
+    coverEl.className = 'home-modal-cover cover-' + (Math.max(0, Number(idx) || 0) % 4);
+    document.getElementById('homeModalCat').textContent = book.category_name;
+    document.getElementById('homeModalCoverTitle').textContent = book.title;
+    document.getElementById('homeModalTitle').textContent = book.title;
+    document.getElementById('homeModalAuthor').textContent = 'ผู้แต่ง: ' + book.author;
+    document.getElementById('homeModalIsbn').textContent = 'ISBN: ' + (book.isbn || '-');
+    document.getElementById('homeModalDescription').textContent =
+        book.description || 'ยังไม่มีรายละเอียดหรือเนื้อหาโดยย่อสำหรับหนังสือเล่มนี้';
+
+    const isAvailable = book.status === 'available';
+    const statusEl = document.getElementById('homeModalStatus');
+    statusEl.className = 'status-pill ' + (isAvailable ? 'available' : 'borrowed');
+    statusEl.innerHTML = isAvailable
+        ? '<i data-lucide="check-circle"></i>ว่าง - สามารถยืมได้'
+        : '<i data-lucide="clock"></i>ถูกยืมแล้ว';
+
+    const borrowLink = document.getElementById('homeModalBorrowLink');
+    if (isAvailable) {
+        borrowLink.href = (currentUser && currentUser.role === 'member') ? 'member.html' : 'login.html?role=member';
+        borrowLink.textContent = (currentUser && currentUser.role === 'member') ? 'ไปหน้ายืมหนังสือ' : 'เข้าสู่ระบบเพื่อยืม';
+        borrowLink.classList.remove('disabled');
+    } else {
+        borrowLink.href = '#';
+        borrowLink.textContent = 'หนังสือถูกยืมแล้ว';
+        borrowLink.classList.add('disabled');
+    }
+
+    document.getElementById('homeBookModal').classList.add('show');
+    lucide.createIcons();
+}
+
+function closeHomeBookModal() {
+    const modal = document.getElementById('homeBookModal');
+    if (modal) modal.classList.remove('show');
+}

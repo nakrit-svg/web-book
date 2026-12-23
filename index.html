@@ -41,21 +41,6 @@
             <span class="hero-badge">MOBILE LIBRARY SYSTEM</span>
             <h1>ระบบยืม-คืนหนังสือ<br><span>บนอุปกรณ์เคลื่อนที่</span></h1>
             <p>ตรวจสอบรายการหนังสือและสถานะแบบเรียลไทม์ ยืม-คืนหนังสือได้ง่ายทุกที่ทุกเวลา พร้อมระบบจัดการสำหรับสมาชิกและผู้ดูแลระบบ</p>
-
-            <div class="hero-buttons">
-                <a href="login.html?role=member" class="btn-hero-white">
-                    <i data-lucide="user"></i>
-                    <span>เข้าสู่ระบบสมาชิก</span>
-                </a>
-                <a href="login.html?role=admin" class="btn-hero-dark">
-                    <i data-lucide="shield-check"></i>
-                    <span>ผู้ดูแลระบบ</span>
-                </a>
-                <a href="register.html" class="btn-hero-ghost">
-                    <i data-lucide="user-plus"></i>
-                    <span>สมัครสมาชิก</span>
-                </a>
-            </div>
         </div>
 
         <div class="hero-stats">
@@ -122,6 +107,41 @@
         <span>© 2026 Bookroom Mobile Library System</span>
         <span>PHP + MySQL (InnoDB)</span>
     </footer>
+</div>
+
+<!-- Home Book Detail Modal -->
+<div class="home-modal-overlay" id="homeBookModal">
+    <div class="home-book-modal">
+        <button type="button" class="home-modal-close" onclick="closeHomeBookModal()" aria-label="ปิด">
+            <i data-lucide="x"></i>
+        </button>
+
+        <div class="home-modal-header">
+            <div class="home-modal-cover cover-0" id="homeModalCover">
+                <span class="cover-cat" id="homeModalCat">หมวดหมู่</span>
+                <strong id="homeModalCoverTitle">Book</strong>
+            </div>
+            <div class="home-modal-meta">
+                <span class="status-pill available" id="homeModalStatus">พร้อมให้ยืม</span>
+                <h2 id="homeModalTitle">Book Title</h2>
+                <p id="homeModalAuthor">ผู้แต่ง</p>
+                <small id="homeModalIsbn">ISBN: -</small>
+            </div>
+        </div>
+
+        <div class="home-modal-content-box">
+            <div class="home-modal-content-title">
+                <i data-lucide="book-open-text"></i>
+                <span>รายละเอียดและเนื้อหาโดยย่อของหนังสือ</span>
+            </div>
+            <p id="homeModalDescription"></p>
+        </div>
+
+        <div class="home-modal-actions">
+            <button type="button" class="btn-outline" onclick="closeHomeBookModal()">ปิดหน้าต่าง</button>
+            <a href="login.html?role=member" class="btn-primary" id="homeModalBorrowLink">ยืมหนังสือเล่มนี้</a>
+        </div>
+    </div>
 </div>
 
 <!-- Mobile Bottom Navigation -->
