@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../helpers.php';
 
+requireMethod('POST');
 startAppSession();
 $_SESSION = [];
 

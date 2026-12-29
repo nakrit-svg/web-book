@@ -136,9 +136,14 @@ function renderBooks(books) {
             ? `<button type="button" class="borrow-card-btn" onclick="event.stopPropagation(); openBookModal(${book.book_id}, ${idx})">ยืมหนังสือ</button>`
             : `<button type="button" class="borrow-card-btn disabled" onclick="event.stopPropagation(); openBookModal(${book.book_id}, ${idx})">ดูรายละเอียด</button>`;
 
+        const coverContent = book.cover_image
+            ? `<img src="${escapeHtml(book.cover_image)}" alt="${escapeHtml(book.title)}" class="cover-photo-img" onerror="this.parentElement.classList.remove('has-cover-img'); this.remove();">`
+            : '';
+
         return `
             <article class="book-card" onclick="openBookModal(${book.book_id}, ${idx})" role="button" tabindex="0" title="คลิกเพื่อดูรายละเอียดและเนื้อหาของหนังสือ">
-                <div class="book-cover ${coverClass}">
+                <div class="book-cover ${coverClass} ${book.cover_image ? 'has-cover-img' : ''}">
+                    ${coverContent}
                     <span>${escapeHtml(book.title)}</span>
                     <small>${escapeHtml(book.author)}</small>
                     <span class="cover-decoration">0${(idx + 1)}</span>
@@ -170,11 +175,16 @@ function openBookModal(bookId, coverIdx) {
     const coverClasses = ['cover-one', 'cover-two', 'cover-three', 'cover-four'];
     const coverEl = document.getElementById('modalCover');
     if (coverEl) {
-        coverEl.className = 'modal-mini-cover ' + coverClasses[Math.max(0, idx) % coverClasses.length];
+        const cls = 'modal-mini-cover ' + coverClasses[Math.max(0, idx) % coverClasses.length];
+        if (book.cover_image) {
+            coverEl.className = cls + ' has-cover-img';
+            coverEl.innerHTML = `<img src="${escapeHtml(book.cover_image)}" alt="${escapeHtml(book.title)}" class="cover-photo-img" onerror="this.parentElement.classList.remove('has-cover-img'); this.remove();"><span id="modalCoverTitle">${escapeHtml(book.title)}</span><small id="modalCoverAuthor">${escapeHtml(book.author)}</small>`;
+        } else {
+            coverEl.className = cls;
+            coverEl.innerHTML = `<span id="modalCoverTitle">${escapeHtml(book.title)}</span><small id="modalCoverAuthor">${escapeHtml(book.author)}</small>`;
+        }
     }
 
-    setText('modalCoverTitle', book.title);
-    setText('modalCoverAuthor', book.author);
     setText('modalTitle', book.title);
     setText('modalAuthor', 'ผู้แต่ง: ' + book.author);
     setText('modalCategory', book.category_name);
@@ -306,9 +316,14 @@ function renderActiveLoans(loans) {
             daysText = daysLeft === 0 ? 'ครบกำหนดวันนี้' : 'เหลือ ' + daysLeft + ' วัน';
         }
 
+        const borrowCoverImg = loan.cover_image
+            ? `<img src="${escapeHtml(loan.cover_image)}" alt="${escapeHtml(loan.title)}" class="cover-photo-img" onerror="this.parentElement.classList.remove('has-cover-img'); this.remove();">`
+            : '';
+
         return `
             <div class="borrow-item">
-                <div class="borrow-cover ${coverClasses[idx % coverClasses.length]}">
+                <div class="borrow-cover ${coverClasses[idx % coverClasses.length]} ${loan.cover_image ? 'has-cover-img' : ''}">
+                    ${borrowCoverImg}
                     <span>${escapeHtml(loan.title)}</span>
                     <small>${escapeHtml(loan.author)}</small>
                 </div>
@@ -329,7 +344,7 @@ function renderActiveLoans(loans) {
                 <div class="borrow-status">
                     <span class="status-badge ${badgeClass}">${badgeLabel}</span>
                     <span class="days-left">${daysText}</span>
-                    <button type="button" class="return-btn" onclick="returnBook(${loan.loan_id}, '${escapeHtml(loan.title).replace(/'/g, "\\'")}')">
+                    <button type="button" class="return-btn" onclick="returnBook(${loan.loan_id})">
                         <i data-lucide="book-check"></i>
                         คืนหนังสือ
                     </button>
@@ -341,7 +356,9 @@ function renderActiveLoans(loans) {
     lucide.createIcons();
 }
 
-async function returnBook(loanId, title) {
+async function returnBook(loanId) {
+    const loan = allHistory.find(function (r) { return Number(r.loan_id) === Number(loanId); });
+    const title = loan ? loan.title : '#' + loanId;
     if (!confirm('ยืนยันการคืนหนังสือ "' + title + '" ใช่หรือไม่?')) {
         return;
     }

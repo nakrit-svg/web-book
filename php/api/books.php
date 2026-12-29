@@ -9,8 +9,6 @@ $categoryId = isset($_GET['category_id']) ? (int)$_GET['category_id'] : 0;
 $status = trim($_GET['status'] ?? '');
 
 try {
-    syncOverdueLoans($conn);
-
     $sql = '
         SELECT
             b.book_id,
@@ -20,6 +18,7 @@ try {
             b.category_id,
             c.name AS category_name,
             b.description,
+            b.cover_image,
             b.status,
             b.created_at
         FROM books b

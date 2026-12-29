@@ -1,0 +1,4 @@
+<FilesMatch "\.(php|phtml|php\d)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

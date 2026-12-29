@@ -1942,3 +1942,29 @@ button, input, select {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =========================================
+   REAL BOOK COVER IMAGE RENDERING (ADDED)
+========================================= */
+
+.borrow-cover,
+.modal-mini-cover {
+    position: relative;
+    overflow: hidden;
+}
+
+.cover-photo-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 2;
+}
+
+.has-cover-img > span,
+.has-cover-img > small {
+    opacity: 0;
+}

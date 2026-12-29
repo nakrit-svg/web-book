@@ -3,7 +3,11 @@
 $host = getenv('DB_HOST') !== false ? getenv('DB_HOST') : 'localhost';
 $dbname = getenv('DB_NAME') !== false ? getenv('DB_NAME') : 'bookroom';
 $dbuser = getenv('DB_USER') !== false ? getenv('DB_USER') : 'root';
-$dbpass = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '12345678'; // รหัสผ่าน MySQL ของ AppServ
+$dbpass = getenv('DB_PASS') !== false ? getenv('DB_PASS') : ''; // ตั้งรหัสผ่านเครื่องใน php/db.local.php
+
+if (is_file(__DIR__ . '/db.local.php')) {
+    require __DIR__ . '/db.local.php';
+}
 
 try {
     $conn = new PDO(

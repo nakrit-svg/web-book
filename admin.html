@@ -120,7 +120,7 @@
                 </div>
 
                 <div class="stats-grid">
-                    <div class="stat-card orange-card">
+                    <div class="stat-card orange-card clickable-stat" role="button" tabindex="0" onclick="openStatTarget('books', 'all')" title="คลิกเพื่อดูรายการหนังสือทั้งหมด">
                         <div class="stat-top">
                             <div class="stat-icon"><i data-lucide="book-open"></i></div>
                             <span class="stat-tag">BOOKS</span>
@@ -133,7 +133,7 @@
                         </div>
                     </div>
 
-                    <div class="stat-card">
+                    <div class="stat-card clickable-stat" role="button" tabindex="0" onclick="openStatTarget('books', 'available')" title="คลิกเพื่อดูรายการหนังสือที่พร้อมให้ยืม">
                         <div class="stat-top">
                             <div class="stat-icon light-orange"><i data-lucide="book-check"></i></div>
                             <span class="stat-tag">AVAILABLE</span>
@@ -146,7 +146,7 @@
                         </div>
                     </div>
 
-                    <div class="stat-card">
+                    <div class="stat-card clickable-stat" role="button" tabindex="0" onclick="openStatTarget('loans', 'active')" title="คลิกเพื่อดูรายการหนังสือที่ถูกยืม">
                         <div class="stat-top">
                             <div class="stat-icon dark-icon"><i data-lucide="book-copy"></i></div>
                             <span class="stat-tag">BORROWED</span>
@@ -159,7 +159,7 @@
                         </div>
                     </div>
 
-                    <div class="stat-card">
+                    <div class="stat-card clickable-stat" role="button" tabindex="0" onclick="openStatTarget('loans', 'overdue')" title="คลิกเพื่อดูรายการหนังสือที่เกินกำหนดคืน">
                         <div class="stat-top">
                             <div class="stat-icon red-icon"><i data-lucide="alert-circle"></i></div>
                             <span class="stat-tag">OVERDUE</span>
@@ -168,7 +168,7 @@
                         <div class="stat-description">เกินกำหนดคืน</div>
                         <div class="stat-footer">
                             <span>สมาชิกทั้งหมด: <b id="statTotalMembers">0</b> คน</span>
-                            <i data-lucide="users"></i>
+                            <i data-lucide="arrow-up-right"></i>
                         </div>
                     </div>
                 </div>
@@ -297,6 +297,23 @@
                         <textarea id="bookDescription" rows="3" placeholder="คำอธิบายสั้นๆ เกี่ยวกับหนังสือ..."></textarea>
                     </div>
 
+                    <div class="admin-cover-upload-row">
+                        <div class="admin-cover-preview" id="bookCoverPreview">
+                            <i data-lucide="image"></i>
+                            <span>พรีวิวปก</span>
+                        </div>
+                        <div class="admin-cover-inputs">
+                            <div class="admin-field">
+                                <label for="bookCoverFile">รูปปกหนังสือ (อัปโหลดไฟล์ JPG/PNG/WEBP ไม่เกิน 3MB)</label>
+                                <input type="file" id="bookCoverFile" accept="image/jpeg,image/png,image/webp,image/gif">
+                            </div>
+                            <div class="admin-field">
+                                <label for="bookCoverUrl">หรือใส่ลิงก์ URL รูปปก (ถ้าไม่เลือกไฟล์)</label>
+                                <input type="url" id="bookCoverUrl" placeholder="https://example.com/cover.jpg">
+                            </div>
+                        </div>
+                    </div>
+
                     <button type="submit" class="admin-submit-btn">
                         <i data-lucide="plus-circle"></i>
                         บันทึกเพิ่มหนังสือ
@@ -304,19 +321,25 @@
                 </form>
             </section>
 
-            <section class="content-card" style="margin-top: 16px;">
+            <section class="content-card" id="adminBooksTableCard" style="margin-top: 16px;">
                 <div class="card-header">
                     <div>
                         <h3>รายการหนังสือทั้งหมดในฐานข้อมูล</h3>
                         <p>ตรวจสอบสถานะและจัดการรายการหนังสือ</p>
                     </div>
+
+                    <select id="bookStatusFilter" class="admin-filter-select">
+                        <option value="all">ทุกสถานะ</option>
+                        <option value="available">ว่าง (พร้อมให้ยืม)</option>
+                        <option value="borrowed">ถูกยืมแล้ว</option>
+                    </select>
                 </div>
                 <div class="table-wrapper">
                     <table>
                         <thead>
                             <tr>
+                                <th>ปก / ชื่อหนังสือ</th>
                                 <th>ISBN</th>
-                                <th>ชื่อหนังสือ / ผู้แต่ง</th>
                                 <th>หมวดหมู่</th>
                                 <th>สถานะ</th>
                                 <th>จัดการ</th>
@@ -326,6 +349,7 @@
                             <tr><td colspan="5" class="table-empty">กำลังโหลด...</td></tr>
                         </tbody>
                     </table>
+                    <input type="file" id="quickCoverInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
                 </div>
             </section>
         </div>

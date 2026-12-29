@@ -136,9 +136,14 @@ function renderBooks(books) {
             ? `<a href="${borrowTarget}" class="card-action-btn" onclick="event.stopPropagation()">ยืมหนังสือ</a>`
             : `<span class="card-action-btn disabled" onclick="event.stopPropagation()">ไม่ว่าง</span>`;
 
+        const coverImg = book.cover_image
+            ? `<img src="${escapeHtml(book.cover_image)}" alt="${escapeHtml(book.title)}" class="home-cover-img" onerror="this.parentElement.classList.remove('has-cover-img'); this.remove();">`
+            : '';
+
         return `
             <article class="book-card" onclick="openHomeBookModal(${book.book_id}, ${idx})" role="button" tabindex="0" title="คลิกเพื่อดูรายละเอียดและเนื้อหาของหนังสือ">
-                <div class="book-cover cover-${idx % 4}">
+                <div class="book-cover cover-${idx % 4} ${book.cover_image ? 'has-cover-img' : ''}">
+                    ${coverImg}
                     <span class="cover-cat">${escapeHtml(book.category_name)}</span>
                     <strong>${escapeHtml(book.title)}</strong>
                 </div>
@@ -188,9 +193,14 @@ function openHomeBookModal(bookId, idx) {
     if (!book) return;
 
     const coverEl = document.getElementById('homeModalCover');
-    coverEl.className = 'home-modal-cover cover-' + (Math.max(0, Number(idx) || 0) % 4);
-    document.getElementById('homeModalCat').textContent = book.category_name;
-    document.getElementById('homeModalCoverTitle').textContent = book.title;
+    const baseCls = 'home-modal-cover cover-' + (Math.max(0, Number(idx) || 0) % 4);
+    if (book.cover_image) {
+        coverEl.className = baseCls + ' has-cover-img';
+        coverEl.innerHTML = `<img src="${escapeHtml(book.cover_image)}" alt="${escapeHtml(book.title)}" class="home-cover-img" onerror="this.parentElement.classList.remove('has-cover-img'); this.remove();"><span class="cover-cat" id="homeModalCat">${escapeHtml(book.category_name)}</span><strong id="homeModalCoverTitle">${escapeHtml(book.title)}</strong>`;
+    } else {
+        coverEl.className = baseCls;
+        coverEl.innerHTML = `<span class="cover-cat" id="homeModalCat">${escapeHtml(book.category_name)}</span><strong id="homeModalCoverTitle">${escapeHtml(book.title)}</strong>`;
+    }
     document.getElementById('homeModalTitle').textContent = book.title;
     document.getElementById('homeModalAuthor').textContent = 'ผู้แต่ง: ' + book.author;
     document.getElementById('homeModalIsbn').textContent = 'ISBN: ' + (book.isbn || '-');

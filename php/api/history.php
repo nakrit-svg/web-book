@@ -15,6 +15,7 @@ try {
             b.title,
             b.author,
             b.isbn,
+            b.cover_image,
             c.name AS category_name,
             br.borrow_date,
             br.due_date,

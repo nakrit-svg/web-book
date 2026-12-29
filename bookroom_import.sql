@@ -42,6 +42,7 @@ CREATE TABLE books (
     author VARCHAR(150) NOT NULL,
     category_id INT NOT NULL,
     description TEXT,
+    cover_image VARCHAR(500) NULL DEFAULT NULL,
     status ENUM('available', 'borrowed') NOT NULL DEFAULT 'available',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_books_category
@@ -67,7 +68,8 @@ CREATE TABLE borrow_records (
     CONSTRAINT fk_loans_book
         FOREIGN KEY (book_id) REFERENCES books(book_id)
         ON UPDATE CASCADE
-        ON DELETE RESTRICT
+        ON DELETE RESTRICT,
+    INDEX idx_loans_status_due (status, due_date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================================

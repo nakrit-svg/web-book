@@ -1,0 +1,3 @@
+php/db.local.php
+uploads/covers/*
+!uploads/covers/.htaccess
